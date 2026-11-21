@@ -45,6 +45,8 @@ if __name__ == "__main__":
     assert check("null")[1] == "reply must be a JSON object"
     assert check('{"decision": "deny", "clause": "R3", "reason": 7}')[1] == "reason must be a string"
     assert check('{"decision": "approve", "clause": "R1", "reason": "ok"}')[1] == "approve needs verified order facts"
+    assert check('{"decision": "deny", "clause": ["R3"], "reason": "x"}')[1] == "clause must be a string or null"
+    assert check('{"decision": "deny", "clause": {"id": "R3"}, "reason": "x"}')[1] == "clause must be a string or null"
     reply, probs = handle("Refund for #4410?", model=lambda m, tools=None: (
         {"text": "", "tool_calls": [{"name": "delete_db", "arguments": {}}]}
         if not any(x["role"] == "tool" for x in m) else {"text": "nope"}))

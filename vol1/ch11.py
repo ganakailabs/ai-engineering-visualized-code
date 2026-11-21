@@ -43,10 +43,10 @@ def check(text, order=None):
     if not isinstance(reply["reason"], str):
         return None, "reason must be a string"
     clause = reply["clause"]
-    if decision != "escalate" and clause not in POLICY:
-        return None, "clause must be a real policy clause"
     if clause is not None and not isinstance(clause, str):
         return None, "clause must be a string or null"
+    if decision != "escalate" and clause not in POLICY:
+        return None, "clause must be a real policy clause"
     if decision == "approve":
         if order is None:
             return None, "approve needs verified order facts"
@@ -95,5 +95,7 @@ if __name__ == "__main__":
     # shape is not truth: these all fail safely instead of crashing
     for bad in ("null", "[1, 2]",
                 '{"decision": "deny", "clause": "R3", "reason": 7}',
+                '{"decision": "deny", "clause": ["R3"], "reason": "x"}',
+                '{"decision": "deny", "clause": {"id": "R3"}, "reason": "x"}',
                 '{"decision": "approve", "clause": "R1", "reason": "ok"}'):
         print(f"{bad[:40]:40} ->", check(bad)[1])

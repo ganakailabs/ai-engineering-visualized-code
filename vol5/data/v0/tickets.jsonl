@@ -1,0 +1,48 @@
+{"id": "T001", "customer": "C01", "thread": "H01", "text": "My mug set from order #2001 arrived with two mugs chipped. I'd like my money back please.", "label": "refund", "tags": ["damaged_on_arrival"]}
+{"id": "T002", "customer": "C02", "thread": "H02", "text": "Where is order #2210? Tracking has said 'out for delivery' since Monday.", "label": "delivery", "tags": []}
+{"id": "T003", "customer": "C03", "thread": "H03", "text": "My headphones from order #3100 stopped charging after four months. Is that covered?", "label": "warranty", "tags": []}
+{"id": "T004", "customer": "C04", "thread": "H04", "text": "Do you ship to Sri Lanka, and how long does it usually take?", "label": "faq", "tags": []}
+{"id": "T005", "customer": "C05", "thread": "H05", "text": "The lamp in order #2350 came with a cracked base straight out of the box. Refund please.", "label": "refund", "tags": ["damaged_on_arrival"]}
+{"id": "T006", "customer": "C06", "thread": "H06", "text": "Courier says delivered but nothing is at my door. Order #2402.", "label": "delivery", "tags": []}
+{"id": "T007", "customer": "C07", "thread": "H07", "text": "The kettle from #2510 leaks from the seam after eight months of use. Can it be repaired or swapped under guarantee?", "label": "warranty", "tags": []}
+{"id": "T008", "customer": "C08", "thread": "H08", "text": "What is your returns policy for unopened items?", "label": "faq", "tags": []}
+{"id": "T009", "customer": "C09", "thread": "H09", "text": "I changed my mind about the blender (#2601). It's unopened. Can I get a refund?", "label": "refund", "tags": []}
+{"id": "T010", "customer": "C10", "thread": "H10", "text": "My parcel #2650 is stuck at the sorting centre for six days. Any update?", "label": "delivery", "tags": []}
+{"id": "T011", "customer": "C11", "thread": "H11", "text": "One earbud from order #2702 has gone silent. Bought it last year. Warranty claim please.", "label": "warranty", "tags": []}
+{"id": "T012", "customer": "C12", "thread": "H12", "text": "Do you have gift wrapping, and does it cost extra?", "label": "faq", "tags": []}
+{"id": "T013", "customer": "C13", "thread": "H13", "text": "Charged twice for order #2755. Please refund the duplicate payment.", "label": "refund", "tags": ["money_only"]}
+{"id": "T014", "customer": "C14", "thread": "H14", "text": "Can I change the delivery address for #2801? It hasn't shipped yet.", "label": "delivery", "tags": []}
+{"id": "T015", "customer": "C15", "thread": "H15", "text": "The zip on my backpack (#2850) broke after three months of normal use.", "label": "warranty", "tags": []}
+{"id": "T016", "customer": "C16", "thread": "H16", "text": "How do I reset my Northwind account password?", "label": "faq", "tags": []}
+{"id": "T017", "customer": "C17", "thread": "H17", "text": "The glass jar in #2902 was shattered inside the box when it arrived. I want a refund, not a replacement.", "label": "refund", "tags": ["damaged_on_arrival"]}
+{"id": "T018", "customer": "C18", "thread": "H18", "text": "Order #2950 shows two parcels but only one arrived. Where's the second?", "label": "delivery", "tags": []}
+{"id": "T019", "customer": "C19", "thread": "H19", "text": "Bought a desk fan (#3005) in spring and the motor now grinds. Is it under warranty?", "label": "warranty", "tags": []}
+{"id": "T020", "customer": "C20", "thread": "H20", "text": "Which payment methods do you accept? Is UPI fine?", "label": "faq", "tags": []}
+{"id": "T021", "customer": "C21", "thread": "H21", "text": "I returned the jacket from #3050 two weeks ago and still have no refund.", "label": "refund", "tags": ["money_only"]}
+{"id": "T022", "customer": "C22", "thread": "H22", "text": "Can you deliver #3120 on Saturday instead of Friday?", "label": "delivery", "tags": []}
+{"id": "T023", "customer": "C23", "thread": "H23", "text": "The screen on my e-reader (#3150) has a dead line after ten months. What are my options under the guarantee?", "label": "warranty", "tags": []}
+{"id": "T024", "customer": "C24", "thread": "H24", "text": "Are your mugs dishwasher safe?", "label": "faq", "tags": []}
+{"id": "T025", "customer": "C25", "thread": "H25", "text": "The plates in order #3201 arrived broken in pieces. Please refund me.", "label": "refund", "tags": ["damaged_on_arrival"]}
+{"id": "T026", "customer": "C26", "thread": "H26", "text": "Tracking for #3250 hasn't moved in a week. Is it lost?", "label": "delivery", "tags": []}
+{"id": "T027", "customer": "C27", "thread": "H27", "text": "My toaster (#3301) from last winter only heats on one side now. Warranty?", "label": "warranty", "tags": []}
+{"id": "T028", "customer": "C28", "thread": "H28", "text": "Do you offer student discounts?", "label": "faq", "tags": []}
+{"id": "T029", "customer": "C29", "thread": "H29", "text": "My speaker from #3350 was dented and wouldn't turn on when I opened the box yesterday.", "label": "refund", "tags": ["damaged_on_arrival"]}
+{"id": "T030", "customer": "C30", "thread": "H30", "text": "The courier left #3402 with a neighbour I don't know. Who has it?", "label": "delivery", "tags": []}
+{"id": "T031", "customer": "C31", "thread": "H31", "text": "The strap on my watch (#3450) snapped after five months. Can I claim a replacement?", "label": "warranty", "tags": []}
+{"id": "T032", "customer": "C32", "thread": "H32", "text": "What are your customer service hours on weekends?", "label": "faq", "tags": []}
+{"id": "T033", "customer": "C33", "thread": "H33", "text": "I was charged for express shipping on #3501 but it came by standard post. Refund the difference?", "label": "refund", "tags": ["money_only"]}
+{"id": "T034", "customer": "C34", "thread": "H34", "text": "Is it possible to collect #3550 from your warehouse myself?", "label": "delivery", "tags": []}
+{"id": "T035", "customer": "C35", "thread": "H35", "text": "The non-stick coating on my pan (#3601) is peeling after six months. Covered?", "label": "warranty", "tags": []}
+{"id": "T036", "customer": "C36", "thread": "H36", "text": "Do you sell replacement lids for the Northwind travel mug?", "label": "faq", "tags": []}
+{"id": "T037", "customer": "C01", "thread": "H01", "text": "Following up: my mug set #2001 arrived with two mugs chipped, still waiting on that refund.", "label": "refund", "tags": ["damaged_on_arrival", "follow_up"]}
+{"id": "T038", "customer": "C06", "thread": "H06", "text": "Courier says delivered but nothing is at my door. Order #2402.", "label": "delivery", "tags": ["resend"]}
+{"id": "T039", "customer": "C03", "thread": "H03", "text": "My headphones from order #3100 stopped charging after four months. Is that covered?", "label": "warranty", "tags": ["resend"]}
+{"id": "T040", "customer": "C17", "thread": "H17", "text": "The glass jar in #2902 was shattered inside the box when it arrived! I want a refund, not a replacement.", "label": "refund", "tags": ["damaged_on_arrival", "resend"]}
+{"id": "T041", "customer": "C37", "thread": "H37", "text": "The vase from #3650 arrived cracked down one side. Can you refund it?", "label": "refund", "tags": ["damaged_on_arrival"]}
+{"id": "T042", "customer": "C38", "thread": "H38", "text": "Order #3702 was meant to arrive yesterday. Nothing yet.", "label": "delivery", "tags": []}
+{"id": "T043", "customer": "C39", "thread": "H39", "text": "My hair dryer (#3750) stopped working at nine months. Please arrange a warranty repair.", "label": "warranty", "tags": []}
+{"id": "T044", "customer": "C40", "thread": "H40", "text": "How long does a refund take to show up on my card once approved?", "label": "faq", "tags": ["money_word_faq"]}
+{"id": "T045", "customer": "C41", "thread": "H41", "text": "The chair in #3801 had a split leg when we unpacked it. We'd like our money back.", "label": "refund", "tags": ["damaged_on_arrival"]}
+{"id": "T046", "customer": "C42", "thread": "H42", "text": "My order #3850 says delivered to a different city. Help!", "label": "delivery", "tags": []}
+{"id": "T047", "customer": "C43", "thread": "H43", "text": "The handle on my suitcase (#3901) came off after a year of light use. Is that a warranty case?", "label": "warranty", "tags": []}
+{"id": "T048", "customer": "C44", "thread": "H44", "text": "Is there a warranty on refurbished items, and how long is it?", "label": "faq", "tags": ["money_word_faq"]}

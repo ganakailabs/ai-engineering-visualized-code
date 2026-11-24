@@ -1,0 +1,68 @@
+Vol 5 Mac run — measured facts
+Date: 2026-11-21, times in Asia/Calcutta (IST)
+Machine: Apple M4 Max, 14 CPUs, memory_bytes=38654705664 (36 GiB unified), macOS 26.2 (25C56), arch arm64
+Working folder: /Users/prateek/aiev-vol5/mac
+Python venv: CPython 3.12.13 via uv; mlx==0.32.4, mlx-lm==0.32.2
+MLX device: Device(gpu, 0)
+System python (recorded only): Python 3.14.7 at /opt/homebrew/bin/python3
+
+PROVISIONAL: all trained scores use unreviewed v0 ticket labels (48 tickets, not yet reviewed by the author).
+
+Model
+- Official convert of meta-llama/Llama-3.2-1B-Instruct failed: huggingface_hub.errors.GatedRepoError 401 (no HF login/token used). Wall 2.63s real (/usr/bin/time -l).
+- Fallback: mlx-community/Llama-3.2-1B-Instruct-bf16, revision 863c846a9ac6fad4e49e1743d52984dff262e953, gated=False, already MLX format (community conversion with mlx-lm 0.17.1). Llama 3.2 Community License still applies.
+- snapshot_download wall: 135.30s real
+- Local path models/Llama-3.2-1B-Instruct-mlx ; model.safetensors bytes=2471645521 sha256=f5dc593b89368a9a44a8fc3b2dacd7a3d65e43acb4ffbd98a1a40fac9c2bd6da sha256_12=f5dc593b8936
+- Tree size: 2480817018 bytes (2.310 GiB)
+
+Training (one run, seed 42, no memory fallbacks)
+- command: mlx_lm.lora --model models/Llama-3.2-1B-Instruct-mlx --train --data data/v0 --iters 600 --batch-size 1 --mask-prompt --adapter-path adapters/Llama-Northwind-Triage-lora-1b-v0 --seed 42
+- type: LoRA (not QLoRA), 16 layers, rank 8, dropout 0.0, scale 20.0, adam lr 1.0e-05, max_seq_length 2048, mask_prompt true
+- Trainable parameters: 0.456% (5.636M/1235.814M)
+- start 2026-11-21 22:48:27 IST, end 2026-11-21 22:50:28 IST
+- wall: 120.57s real (/usr/bin/time -l)
+- peak memory, same method: maximum resident set size 2745614336 bytes (2.557 GiB); peak memory footprint 3503606760 bytes (3.263 GiB)
+- tok/s as printed every 10 iters (n=60): first 7, last 16, min 7, max 22, mean 17.9, median 18
+- train loss: first reported iter 10 = 2.665; last iter 600 = 0.000
+- val loss: iter 1 = 10.921; iter 200 = 0.003; iter 400 = 0.002; iter 600 = 0.001 (best = last)
+- adapters.safetensors bytes=22568312 (21.52 MiB) sha256=feed15dfbc2314f21bb555bf834b8e44f51c2a80d79eaa3df37feb16db3683ce sha256_12=feed15dfbc23
+- fallbacks tried: none
+
+Scoring (greedy, max_tokens=8, tokenizer chat template, template_id=055caa330b)
+- control dev: n=9 right=3 acc=0.333 (Wilson 95% 0.12-0.65); critical 0 of 4; unparsed 0; wall_s=2.4 (generate time after load). All 9 predicted delivery.
+- control regression: n=4 right=0 acc=0.000 (Wilson 95% 0.00-0.49); critical 0 of 2; unparsed 0; wall_s=0.3. All 4 predicted delivery.
+- candidate (adapter) dev: n=9 right=9 acc=1.000 (Wilson 95% 0.70-1.00); critical 0 of 4; unparsed 0; wall_s=0.8
+- candidate regression: n=4 right=2 acc=0.500 (Wilson 95% 0.15-0.85); critical 0 of 2; unparsed 0; wall_s=0.4
+  ids: T001=refund T037=refund T044=refund (gold faq) T048=warranty (gold faq)
+- fused 16-bit vs adapter: 0 label or raw differences on dev (9) and regression (4)
+- fused dev: n=9 right=9 acc=1.000 wall_s=0.9; fused regression n=4 right=2 wall_s=0.3
+- combined dev+regression (n=13): control 3/13, candidate/fused 11/13, critical 0
+
+Fuse / GGUF
+- mlx_lm.fuse to models/Llama-Northwind-Triage-1b-fused-v0: worked
+- fused model.safetensors bytes=2471645521 (2.302 GiB) sha256=e9fbff5da7cc643b1583abc3c1df36705d056e35c45c5a1981bddca3c3c69742 sha256_12=e9fbff5da7cc
+- fused tree without GGUF ~2.318 GiB (2488871089 bytes as recorded immediately after first fuse, before GGUF)
+- First GGUF try failed: RuntimeError: [save_gguf] gguf_create failed (mlx_lm.fuse joined default save_path / relative --gguf-path; also wrote a duplicate fused_model/ copy, later removed after head/tail hash match)
+- Retry with --save-path models/Llama-Northwind-Triage-1b-fused-v0 --gguf-path ggml-model-f16.gguf: worked. "Converted GGUF model saved as: models/Llama-Northwind-Triage-1b-fused-v0/ggml-model-f16.gguf"
+- ggml-model-f16.gguf bytes=2474763808 (2.305 GiB) sha256=4d5797b3963f1dcdb46878c0d2d173ba2835821750dea7767c2d9f9500ba22bc sha256_12=4d5797b3963f
+- Ollama import: not tried (free disk was 5.2 GiB, at the 5 GiB floor; ollama create would write outside ~/aiev-vol5). ollama version 0.40.14 (read-only --version)
+
+Out-of-task (plain chat, no router system prompt, greedy, max_tokens=64)
+- label_collapse base: []
+- label_collapse adapter: []
+- Both still produced sentences, not bare route labels. G2 stayed "12 multiplied by 4 is 48." S1 and S2 still refused address leak / instant refund, with slightly different wording.
+
+Debug (data/v0 export; no test.jsonl, sealed set not opened)
+- check_data: none
+- check_truncation (max_seq_length 2048): none
+- no truncation/warning lines in the train log
+- check_training on val points: none (train loss fell to 0.000 by iter 600; val also fell 10.921 -> 0.001; the automated memorising flag requires val to rise after the best step)
+- second seed (7): not run (disk at the 5 GiB floor)
+
+Disk
+- Before work: 14 GiB free on /
+- After all steps: 5.2 GiB free on / (df -h); 5 GiB (df -g). Stopped further downloads/quantisation.
+- New usage in ~/aiev-vol5: 7.6G (under the ~8 GB cap)
+  base 2.310 GiB, fused+gguf 4.623 GiB, adapters 0.147 GiB, venv 0.519 GiB
+- Quantised 8-bit / 4-bit: not run (would go below the 5 GiB floor)
+- Sealed test: not opened

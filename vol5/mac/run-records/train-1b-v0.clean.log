@@ -1,0 +1,103 @@
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────╮
+│    model           models/Llama-3.2-1B-Instruct-mlx                          │
+│    type            lora · 16 layers · rank 8                                 │
+│    dataset         data/v0                                                   │
+│    optimizer       adam · lr 1.0e-05                                         │
+│    batch · iters   1 · 600                                                   │
+│    max seq         2,048                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.456% (5.636M/1235.814M)
+  iter   train_loss     tok/s     tokens
+     1    val 10.921    0.72s
+    10    2.665 ▼        7      0.0k
+    20    0.513 ▼       18      0.1k
+    30    0.157 ▼       16      0.1k
+    40    0.190 ▲       18      0.1k
+    50    0.226 ▲       19      0.2k
+    60    0.020 ▼       18      0.2k
+    70    0.004 ▼       17      0.2k
+    80    0.099 ▲       19      0.3k
+    90    0.006 ▼       22      0.3k
+   100    0.004 ▼       19      0.3k
+  save  0000100_adapters.safetensors
+   110    0.007 ▲       19      0.4k
+   120    0.002 ▼       19      0.4k
+   130    0.002 ▼       19      0.4k
+   140    0.002 ▼       18      0.5k
+   150    0.002 ▼       17      0.5k
+   160    0.001 ▼       20      0.5k
+   170    0.002 ▲       20      0.6k
+   180    0.001 ▼       18      0.6k
+   190    0.001 ▼       19      0.6k
+   200    val 0.003    0.85s
+   200    0.001 ▲       19      0.7k
+  save  0000200_adapters.safetensors
+   210    0.001 ▲       19      0.7k
+   220    0.001 ▼       19      0.7k
+   230    0.001 ▲       18      0.8k
+   240    0.001 ▼       18      0.8k
+   250    0.000 ▼       18      0.8k
+   260    0.001 ▲       18      0.9k
+   270    0.001 ▲       19      0.9k
+   280    0.000 ▼       17      0.9k
+   290    0.001 ▲       17      1.0k
+   300    0.001 ▲       17      1.0k
+  save  0000300_adapters.safetensors
+   310    0.000 ▼       17      1.0k
+   320    0.001 ▲       18      1.1k
+   330    0.000 ▼       18      1.1k
+   340    0.001 ▲       16      1.1k
+   350    0.001 ▼       20      1.2k
+   360    0.000 ▼       18      1.2k
+   370    0.000 ▼       19      1.2k
+   380    0.001 ▲       18      1.3k
+   390    0.001 ▼       18      1.3k
+   400    val 0.002    0.86s
+   400    0.000 ▼       17      1.3k
+  save  0000400_adapters.safetensors
+   410    0.000 ▲       18      1.4k
+   420    0.001 ▲       17      1.4k
+   430    0.000 ▼       19      1.4k
+   440    0.000 ▼       18      1.4k
+   450    0.000 ▲       18      1.5k
+   460    0.001 ▲       16      1.5k
+   470    0.000 ▼       17      1.5k
+   480    0.000 ▼       18      1.6k
+   490    0.000 ▲       19      1.6k
+   500    0.000 ▲       16      1.6k
+  save  0000500_adapters.safetensors
+   510    0.000 ▼       18      1.7k
+   520    0.000 ▲       20      1.7k
+   530    0.000 ▼       18      1.7k
+   540    0.000 ▲       18      1.8k
+   550    0.000 ▼       18      1.8k
+   560    0.000 ▲       17      1.8k
+   570    0.000 ▼       18      1.9k
+   580    0.000 ▲       17      1.9k
+   590    0.000 ▲       18      1.9k
+   600    val 0.001    0.81s
+   600    0.000 ▼       16      2.0k
+  save  0000600_adapters.safetensors
+train ██████████████████████████████ 100% ·   600/600
+
+      120.57 real        18.71 user        22.68 sys
+          2745614336  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              188199  page reclaims
+                 212  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1507  voluntary context switches
+              209957  involuntary context switches
+        212562793030  instructions retired
+         94916512179  cycles elapsed
+          3503606760  peak memory footprint

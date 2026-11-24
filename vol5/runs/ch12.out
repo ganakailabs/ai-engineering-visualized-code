@@ -1,0 +1,5 @@
+draft manifest: ["manifest placeholder in base_revision: 'RECORD-ON-MAC'"]
+placeholder wording still blocked: ["manifest placeholder in base_revision: '(revision filled in after the Mac download)'"]
+serve as packed: ok
+serve with another template: ["served template_id='fcbb289b8f' but manifest says '055caa330b'"]
+route with failed check -> refund (control answered; student was not called)

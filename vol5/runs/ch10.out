@@ -1,0 +1,5 @@
+32-bit weights:  2912 bytes  dev+regression 11/13  critical=0  labels changed vs 32-bit: 0
+ 8-bit weights:   728 bytes  dev+regression 11/13  critical=0  labels changed vs 32-bit: 0
+ 4-bit weights:   364 bytes  dev+regression 11/13  critical=0  labels changed vs 32-bit: 0
+ 2-bit weights:   182 bytes  dev+regression 9/13  critical=0  labels changed vs 32-bit: 2
+compare 4-bit in runtime B with 16-bit in runtime A? differs on: ['runtime', 'decoding']

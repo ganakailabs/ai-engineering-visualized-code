@@ -1,0 +1,13 @@
+task-card-vague.md: NOT gradable
+  - missing Labels
+  - missing Success rule
+  - missing Critical errors
+  - missing Control
+  - missing Stays out
+  - job is vague: no closed output to grade
+task-card.md: gradable
+stub control on dev (a keyword rule, not a model):
+  control: n=9 right=8 acc=0.889 (Wilson 95% 0.56-0.98)
+  per class: delivery=3/3 refund=2/2 warranty=1/2 faq=2/2
+  critical (money->faq): 1 of 4 money questions ['T015']
+  damaged-on-arrival -> refund: 1/1  unparsed: 0

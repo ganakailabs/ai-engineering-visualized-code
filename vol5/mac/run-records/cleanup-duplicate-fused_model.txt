@@ -1,0 +1,2 @@
+date: 2026-11-21 22:53:02 IST
+The GGUF step of 05_fuse_try.sh called mlx_lm.fuse without --save-path, so a second fused copy was written to mac/fused_model/ (2.3 GiB). Head/tail SHA-256 of model.safetensors matched models/Llama-Northwind-Triage-1b-fused-v0/model.safetensors (size 2471645521). Removed mac/fused_model to stay near the 8 GiB new-usage cap. GGUF itself failed with: RuntimeError: [save_gguf] gguf_create failed (likely because the default save_path was joined onto the relative --gguf-path, producing a missing parent directory).

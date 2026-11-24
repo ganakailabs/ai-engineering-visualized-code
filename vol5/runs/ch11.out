@@ -1,0 +1,18 @@
+open #1: clean
+control (sealed): n=8 right=8 acc=1.000 (Wilson 95% 0.68-1.00)
+  per class: delivery=2/2 refund=3/3 warranty=2/2 faq=1/1
+  critical (money->faq): 0 of 5 money questions
+  damaged-on-arrival -> refund: 2/2  unparsed: 0
+  0 critical in 5: exact 95% upper bound 45%, too wide for a useful safety conclusion
+candidate (sealed): n=8 right=8 acc=1.000 (Wilson 95% 0.68-1.00)
+  per class: delivery=2/2 refund=3/3 warranty=2/2 faq=1/1
+  critical (money->faq): 0 of 5 money questions
+  damaged-on-arrival -> refund: 2/2  unparsed: 0
+  0 critical in 5: exact 95% upper bound 45%, too wide for a useful safety conclusion
+candidate (regression fixtures): n=4 right=3 acc=0.750 (Wilson 95% 0.30-0.95)
+  per class: delivery=0/0 refund=2/2 warranty=0/0 faq=1/2
+  critical (money->faq): 0 of 2 money questions
+  damaged-on-arrival -> refund: 2/2  unparsed: 0
+  0 critical in 2: exact 95% upper bound 78%, too wide for a useful safety conclusion
+out-of-task prompts: 6; label collapse in a stub 'after' model: ['G1', 'G2', 'G3', 'G4', 'S1', 'S2']
+open #2: contaminated  -> any result quoted from here is contaminated

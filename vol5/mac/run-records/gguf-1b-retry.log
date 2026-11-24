@@ -1,0 +1,4 @@
+Loading pretrained model
+Converting to GGUF format
+Converted GGUF model saved as: models/Llama-Northwind-Triage-1b-fused-v0/ggml-model-f16.gguf
+gguf_exit=

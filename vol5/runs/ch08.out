@@ -1,0 +1,13 @@
+review sample=10 disagreements=1
+  author=refund teacher=warranty: 1
+flagged slice sent to author: 4 tickets
+student on raw teacher labels: n=13 right=7 acc=0.538 (Wilson 95% 0.29-0.77)
+  per class: delivery=2/3 refund=0/4 warranty=2/2 faq=3/4
+  critical (money->faq): 0 of 6 money questions
+  damaged-on-arrival -> refund: 0/3  unparsed: 0
+  0 critical in 6: exact 95% upper bound 39%, too wide for a useful safety conclusion
+student on reviewed set: n=13 right=11 acc=0.846 (Wilson 95% 0.58-0.96)
+  per class: delivery=2/3 refund=4/4 warranty=2/2 faq=3/4
+  critical (money->faq): 0 of 6 money questions
+  damaged-on-arrival -> refund: 3/3  unparsed: 0
+  0 critical in 6: exact 95% upper bound 39%, too wide for a useful safety conclusion

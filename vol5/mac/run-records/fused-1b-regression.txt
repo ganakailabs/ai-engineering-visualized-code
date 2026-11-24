@@ -1,0 +1,1 @@
+model=models/Llama-Northwind-Triage-1b-fused-v0 adapter=None n=4 right=2 wall_s=0.3 (greedy, max_tokens=8)

@@ -1,0 +1,12 @@
+__pycache__/
+runs/ch07-faults/
+runs/ch13-release/
+runs/ch11-sealed-opens.jsonl
+runs/toy-student-v0.json
+
+# Mac run artifacts (stay on the author's machine; records are copied separately)
+mac/.venv-vol5/
+mac/.hf-home/
+mac/models/
+mac/adapters/
+mac/fused_model/

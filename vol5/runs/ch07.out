@@ -1,0 +1,4 @@
+clean export: ['no findings']
+fault 1: ["DATA: 4 train/eval duplicate pairs, e.g. ('train:27', 'valid:0')"]
+fault 2: ["FORMAT: template_id differs (train='055caa330b' serve='fcbb289b8f')"]
+fault 3: ['FORMAT: train row 27 ~375 tokens (approx) > max_seq_length 128; the label at the end may be cut off']

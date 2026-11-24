@@ -1,0 +1,7 @@
+empty folder, name 'NorthwindTriage':
+  - missing LICENSE (copy of the Llama 3.2 Community License)
+  - missing Notice file
+  - README does not display 'Built with Llama'
+  - model name 'NorthwindTriage' must start with 'Llama'
+after adding files, name 'Llama-Northwind-Triage-1b-v0': ok
+worksheet with no inputs: missing ['train_hours_per_run', 'runs_per_refresh', 'refreshes_per_year', 'review_hours_per_refresh', 'reviewer_cost_per_hour', 'machine_cost_per_hour', 'storage_gb', 'storage_cost_per_gb_month']

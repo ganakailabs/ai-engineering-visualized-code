@@ -1,0 +1,12 @@
+Loading pretrained model
+Converting to GGUF format
+Traceback (most recent call last):
+  File "/Users/prateek/aiev-vol5/mac/.venv-vol5/bin/mlx_lm.fuse", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/prateek/aiev-vol5/mac/.venv-vol5/lib/python3.12/site-packages/mlx_lm/fuse.py", line 110, in main
+    convert_to_gguf(save_path, weights, config, str(save_path / args.gguf_path))
+  File "/Users/prateek/aiev-vol5/mac/.venv-vol5/lib/python3.12/site-packages/mlx_lm/gguf.py", line 314, in convert_to_gguf
+    mx.save_gguf(output_file_path, weights, metadata)
+RuntimeError: [save_gguf] gguf_create failed
+GGUF export failed: keep the log

@@ -1,0 +1,19 @@
+disk_check before-venv: /dev/disk3s1s1   926Gi    17Gi    14Gi    54%    453k  152M    0%   /  avail_gi=14 need_gi=3
+disk_check before-venv: /dev/disk3s1s1   926Gi    17Gi    14Gi    54%    453k  152M    0%   /  avail_gi=14 need_gi=3
+disk_check after-venv-before-model: /dev/disk3s1s1   926Gi    17Gi    14Gi    55%    453k  146M    0%   /  avail_gi=13 need_gi=3
+disk_check before-community-download: /dev/disk3s1s1   926Gi    17Gi    14Gi    55%    453k  146M    0%   /  avail_gi=13 need_gi=3
+disk_check after-model: /dev/disk3s1s1   926Gi    17Gi    12Gi    60%    453k  122M    0%   /  avail_gi=11 need_gi=0
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   926Gi    17Gi    12Gi    60%    453k  122M    0%   /
+disk_check before-train: /dev/disk3s1s1   926Gi    17Gi    12Gi    60%    453k  122M    0%   / avail_gi=11
+disk_check before-fuse: /dev/disk3s1s1   926Gi    17Gi    11Gi    60%    453k  120M    0%   /  avail_gi=11 need_gi=3
+disk_check before-gguf: /dev/disk3s1s1   926Gi    17Gi   9.7Gi    64%    453k  102M    0%   /  avail_gi=9 need_gi=3
+disk_check after-fuse-gguf: /dev/disk3s1s1   926Gi    17Gi   7.4Gi    70%    453k   78M    1%   /  avail_gi=7 need_gi=0
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   926Gi    17Gi   9.7Gi    64%    453k  101M    0%   /
+disk_check before-gguf-retry: /dev/disk3s1s1   926Gi    17Gi   9.5Gi    64%    453k  100M    0%   / avail_gi=9 need_gi=3
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   926Gi    17Gi   5.2Gi    77%    453k   54M    1%   /
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   926Gi    17Gi   5.2Gi    77%    453k   54M    1%   /
+7.6G	/Users/prateek/aiev-vol5

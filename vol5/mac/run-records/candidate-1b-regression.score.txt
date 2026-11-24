@@ -1,0 +1,7 @@
+candidate regression: n=4 right=2 acc=0.500 (Wilson 95% 0.15-0.85)
+  per class: delivery=0/0 refund=2/2 warranty=0/0 faq=0/2
+  critical (money->faq): 0 of 2 money questions
+  damaged-on-arrival -> refund: 2/2  unparsed: 0
+  0 critical in 2: too few cases to bound the rate
+ids: T001=refund T037=refund T044=refund T048=warranty
+NOTE: provisional — training and scores use unreviewed v0 ticket labels.

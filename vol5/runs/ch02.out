@@ -1,0 +1,11 @@
+HISTORY (Vol 4 ledger, read-only):
+  2026-11-10 ch12 llama3.2:3b accuracy; critical money->faq=0.89; 12/105 n=200 (labels are simulated)
+THIS RUN:
+  evidence=SIM
+  base=stub-keyword-control
+  dataset_hash=906c8de2a834
+  split_id=northwind-v0
+  template_id=055caa330b
+  n=9
+  result=0.889; 1
+compare THIS RUN to HISTORY? differs on: base, template_id, decoding, runtime, runtime_version, hardware, split_id, dataset_hash, quantisation

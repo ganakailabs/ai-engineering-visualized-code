@@ -12,6 +12,7 @@ stub model is the default, so no API key, network or cost is needed. Run every c
 | [`vol2/`](vol2/) | Vol 2: Agents in production (Ch 1-17) | `pip install -r requirements.txt`, then `python3 vol2/run_solutions.py` |
 | [`vol3/`](vol3/) | Vol 3: RAG & Knowledge Systems (Ch 1-16 and capstone) | `python3 vol3/run_solutions.py` |
 | [`vol4/`](vol4/) | Vol 4: Production AI (Ch 1-16, capstone, joined drill) | `python3 vol4/run_solutions.py` |
+| [`vol5/`](vol5/) | Vol 5: Fine-Tuning & Small Models (Ch 1-14) | `python3 vol5/run_solutions.py` |
 
 Get the book: https://leanpub.com/ai-engineering-visualized
 
@@ -58,6 +59,17 @@ Network is needed only for `git clone` and `pip install -r requirements.txt`; th
 labs, solutions and tests then run with no network (Chapter 1's server binds
 `127.0.0.1` only). `vol4-ed1` was tested on Linux and macOS (Apple Silicon). Windows in PowerShell
 (`.venv\Scripts\Activate.ps1`, `python` for `python3`) should work but is untested.
+
+## vol5/
+
+Chapters `vol5/ch01.py` ... `vol5/ch14.py`, solutions in `vol5/solutions/`, tests in
+`vol5/tests/`, saved outputs in `vol5/runs/`. Vol 5 is self-contained (Python standard
+library only, no network, no model download) and does not need `vol1/` to `vol4/`. The
+Apple Silicon path in `vol5/mac/` needs `mlx-lm` and one recorded run is in
+`vol5/mac/run-records/`. Not tagged yet. See [`vol5/README.md`](vol5/README.md).
+
+    python3 vol5/run_all.py         # every chapter, the tests and the solutions
+    python3 vol5/run_solutions.py   # every Vol 5 exercise solution
 
 ## Reporting a problem
 

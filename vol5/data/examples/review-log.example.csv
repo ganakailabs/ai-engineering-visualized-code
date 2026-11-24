@@ -1,0 +1,5 @@
+id,pass,old_label,new_label,date_ist,note
+T029,1,,,EXAMPLE,EXAMPLE ROW written by the book to show the format; not a real review
+T029,2,warranty,refund,EXAMPLE,EXAMPLE: 'wouldn't turn on when I opened the box' is damaged on arrival
+T044,1,,,EXAMPLE,EXAMPLE ROW written by the book to show the format; not a real review
+T044,2,refund,faq,EXAMPLE,EXAMPLE: asks how long refunds take; no refund requested

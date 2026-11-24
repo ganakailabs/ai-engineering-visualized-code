@@ -1,0 +1,31 @@
+healthy run (lr=1.0):
+  0 |                                       tv| train=1.386 val=1.386
+  5 |          t           v                  | train=0.372 val=0.778
+ 10 |     t           v                       | train=0.187 val=0.623
+ 15 |   t            v                        | train=0.121 val=0.557
+ 20 |  t            v                         | train=0.089 val=0.521
+ 25 |  t           v                          | train=0.070 val=0.497
+ 30 | t           v                           | train=0.057 val=0.481
+toy on dev: n=9 right=8 acc=0.889 (Wilson 95% 0.56-0.98)
+  per class: delivery=2/3 refund=2/2 warranty=2/2 faq=2/2
+  critical (money->faq): 0 of 4 money questions
+  damaged-on-arrival -> refund: 1/1  unparsed: 0
+  0 critical in 4: exact 95% upper bound 53%, too wide for a useful safety conclusion
+broken run A: labels shuffled
+  0 |                            *            | train=1.386 val=1.386
+  5 |            t                    v       | train=0.598 val=1.595
+ 10 |       t                           v     | train=0.357 val=1.703
+ 15 |     t                               v   | train=0.255 val=1.776
+ 20 |    t                                 v  | train=0.201 val=1.832
+ 25 |   t                                   v | train=0.169 val=1.878
+ 30 |   t                                    v| train=0.148 val=1.916
+  diagnosis: ['TRAINING: train loss fell but val rose after step 0 (memorising)']
+broken run B: learning rate 0.01
+  0 |                                       tv| train=1.386 val=1.386
+  5 |                                       * | train=1.363 val=1.375
+ 10 |                                      tv | train=1.341 val=1.363
+ 15 |                                      tv | train=1.319 val=1.352
+ 20 |                                     tv  | train=1.297 val=1.341
+ 25 |                                    t v  | train=1.276 val=1.330
+ 30 |                                    t v  | train=1.256 val=1.320
+  diagnosis: ['TRAINING: train loss barely moved (learning rate too low or too few steps)']

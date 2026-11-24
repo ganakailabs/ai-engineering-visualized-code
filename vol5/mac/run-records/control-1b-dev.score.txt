@@ -1,0 +1,7 @@
+control dev: n=9 right=3 acc=0.333 (Wilson 95% 0.12-0.65)
+  per class: delivery=3/3 refund=0/2 warranty=0/2 faq=0/2
+  critical (money->faq): 0 of 4 money questions
+  damaged-on-arrival -> refund: 0/1  unparsed: 0
+  0 critical in 4: too few cases to bound the rate
+ids: T005=delivery T006=delivery T012=delivery T015=delivery T021=delivery T022=delivery T023=delivery T036=delivery T038=delivery
+NOTE: provisional — training and scores use unreviewed v0 ticket labels.

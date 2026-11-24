@@ -1,0 +1,19 @@
+exact duplicates: [('T003', 'T039'), ('T006', 'T038'), ('T017', 'T040')]
+near duplicates (Jaccard>=0.6): none
+naive split by line, leaks across splits: [('T003', 'T039'), ('T017', 'T040')]
+grouped split leaks: none
+  train      n=27 delivery=7 faq=6 refund=6 warranty=8
+  dev        n= 9 delivery=3 faq=2 refund=2 warranty=2
+  regression n= 4 faq=2 refund=2
+  sealed     n= 8 delivery=2 faq=1 refund=3 warranty=2
+sealed hash: c9d7a203e71e  (write it in the ledger; do not open)
+ship rule: critical<=0, gain>=+0.05 over control on sealed
+control dev: n=9 right=8 acc=0.889 (Wilson 95% 0.56-0.98)
+  per class: delivery=3/3 refund=2/2 warranty=1/2 faq=2/2
+  critical (money->faq): 1 of 4 money questions ['T015']
+  damaged-on-arrival -> refund: 1/1  unparsed: 0
+control regression: n=4 right=2 acc=0.500 (Wilson 95% 0.15-0.85)
+  per class: delivery=0/0 refund=2/2 warranty=0/0 faq=0/2
+  critical (money->faq): 0 of 2 money questions
+  damaged-on-arrival -> refund: 2/2  unparsed: 0
+  0 critical in 2: exact 95% upper bound 78%, too wide for a useful safety conclusion

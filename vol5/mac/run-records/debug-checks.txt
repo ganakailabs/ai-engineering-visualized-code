@@ -1,0 +1,7 @@
+check_data: none
+check_truncation: none
+check_training: none
+template_id=055caa330b
+val_points=[(1, 10.921), (200, 0.003), (400, 0.002), (600, 0.001)]
+train_first=(10, 2.665) train_last=(600, 0.0)
+toks_per_sec first=7 last=16 min=7 max=22 mean=17.9 median=18

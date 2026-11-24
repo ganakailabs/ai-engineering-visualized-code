@@ -1,0 +1,4 @@
+schema problems: none
+pairs=10 train=7 held-out=3 (answerable in held-out: 1)
+stub 'always abstain': abstained on unanswerable 2/2, on answerable 1/1
+stub 'picks chosen': abstained on unanswerable 2/2, on answerable 0/1

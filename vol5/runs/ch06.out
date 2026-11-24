@@ -1,0 +1,6 @@
+wrote runs/mlx-data-v0: train.jsonl=27, valid.jsonl=9
+staged a copy at mac/data/v0 (03_train.sh --data data/v0, run from mac/)
+template_id=055caa330b
+first train row: {"messages": [{"role": "system", "content": "You are the Northwind Goods support router. Reply with exactly one label: delivery, refund, warranty, faq."}, {"rol...
+attach 1B adapter to 3B base? mismatches: ['base']
+next (Mac only): bash mac/03_train.sh

@@ -1,0 +1,4 @@
+adapters/Llama-Northwind-Triage-lora-1b-v0/adapters.safetensors bytes=22568312 sha256=feed15dfbc2314f21bb555bf834b8e44f51c2a80d79eaa3df37feb16db3683ce sha256_12=feed15dfbc23
+models/Llama-Northwind-Triage-1b-fused-v0/model.safetensors bytes=2471645521 sha256=e9fbff5da7cc643b1583abc3c1df36705d056e35c45c5a1981bddca3c3c69742 sha256_12=e9fbff5da7cc
+models/Llama-Northwind-Triage-1b-fused-v0/ggml-model-f16.gguf bytes=2474763808 sha256=4d5797b3963f1dcdb46878c0d2d173ba2835821750dea7767c2d9f9500ba22bc sha256_12=4d5797b3963f
+models/Llama-3.2-1B-Instruct-mlx/model.safetensors bytes=2471645521 sha256=f5dc593b89368a9a44a8fc3b2dacd7a3d65e43acb4ffbd98a1a40fac9c2bd6da sha256_12=f5dc593b8936

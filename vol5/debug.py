@@ -6,6 +6,7 @@ import os
 from collections import Counter
 
 from splits import find_duplicates
+from tickets import ROUTES
 
 
 def read_jsonl(path):
@@ -17,8 +18,13 @@ def user_text(row):
     return next(m["content"] for m in row["messages"] if m["role"] == "user")
 
 
-def check_data(folder, near=0.6):
-    """Leaks between train and test files, and label balance in train."""
+def check_data(folder, near=0.6, routes=ROUTES):
+    """Leaks between train and test files, route coverage and label balance in train.
+
+    Coverage is checked against the expected route list, so a route with zero
+    training rows is reported. The imbalance test then compares the routes that
+    are present. Neither check can see a label that is wrong but keeps the
+    counts plausible; only review catches that."""
     found = []
     rows = {n: read_jsonl(os.path.join(folder, n + ".jsonl"))
             for n in ("train", "valid", "test") if os.path.exists(os.path.join(folder, n + ".jsonl"))}
@@ -29,6 +35,9 @@ def check_data(folder, near=0.6):
     if cross:
         found.append(f"DATA: {len(cross)} train/eval duplicate pairs, e.g. {cross[0]}")
     labels = Counter(r["messages"][-1]["content"] for r in rows.get("train", []))
+    missing = [r for r in routes if labels.get(r, 0) == 0]
+    if labels and missing:
+        found.append(f"DATA: route missing from train: {', '.join(missing)} (0 rows)")
     if labels and max(labels.values()) > 3 * max(1, min(labels.values())):
         found.append(f"DATA: label imbalance in train {dict(labels)}")
     return found

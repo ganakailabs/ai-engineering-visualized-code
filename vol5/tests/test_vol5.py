@@ -90,6 +90,14 @@ class Vol5(unittest.TestCase):
     def test_licence_and_manifest(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(len(licence.check_release_folder(d, "X", True)), 4)
+            open(os.path.join(d, "LICENSE"), "w").write("(placeholder)\n")
+            open(os.path.join(d, "Notice"), "w").write(licence.NOTICE + "\n")
+            open(os.path.join(d, "README.md"), "w").write("Built with Llama\n")
+            why = licence.check_release_folder(d, "Llama-x", True)
+            self.assertEqual(len(why), 1)
+            self.assertIn("lacks the Agreement", why[0])
+            open(os.path.join(d, "LICENSE"), "w").write("\n\n".join(licence.AGREEMENT_LINES) + "\n")
+            self.assertEqual(licence.check_release_folder(d, "Llama-x", True), [])
         m = {k: "x" for k in manifest.REQUIRED}
         m["name"] = "Llama-x"
         self.assertEqual(manifest.check(m, {k: "x" for k in manifest.COMPARE}), [])
@@ -230,11 +238,59 @@ class Ch14PrintedVerdicts(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             ch14.main()
         lines = buf.getvalue().splitlines()
-        self.assertEqual(lines[0], "toy vs stub on sealed (n=8): don't ship -- gain +0.000 < required +0.050")
-        self.assertEqual(lines[1], "Llama 3.2 1B adapter: not yet -- evidence incomplete: run record or review missing")
+        self.assertEqual(lines[:6], [
+            "toy vs stub on sealed (n=8): don't ship",
+            "  quality gate: don't ship -- gain +0.000 < required +0.050",
+            "  release evidence: incomplete -- packaging, cost, licence missing",
+            "Llama 3.2 1B adapter: not yet",
+            "  quality gate: not measured -- sealed test not opened",
+            "  release evidence: incomplete -- sealed result, label review missing"])
         rec = open(os.path.join(HERE, "runs", "decision-record.example.md"), encoding="utf-8").read()
         self.assertIn("Verdict: don't ship", rec)
+        self.assertIn("Release evidence: incomplete", rec)
         self.assertNotIn("no Mac run recorded", rec)  # a Mac run is recorded; the sealed test is not opened
+
+    def test_two_line_keeps_quality_and_evidence_apart(self):
+        good = {"n": 8, "acc": 1.0, "critical": []}
+        base = {"n": 8, "acc": 0.5, "critical": []}
+        self.assertEqual(decision.two_line(base, good, [])["verdict"], "ship")
+        self.assertEqual(decision.two_line(base, good, ["cost"])["verdict"], "not yet")
+        self.assertEqual(decision.two_line(base, good, [], sealed_clean=False)["verdict"], "not yet")
+        r = decision.two_line(good, base, ["cost"])
+        self.assertEqual((r["verdict"], r["quality"][0], r["evidence"][0]),
+                         ("don't ship", "don't ship", "incomplete"))
+        self.assertEqual(decision.two_line(base, None, [])["quality"][0], "not measured")
+        self.assertEqual(decision.two_line(base, None, [])["verdict"], "not yet")
+
+    def test_ch02_saves_a_complete_row_and_reads_it_back(self):
+        import io, contextlib, ch02
+        with tempfile.TemporaryDirectory() as d:
+            old = ch02.RUN_LEDGER
+            ch02.RUN_LEDGER = os.path.join(d, "ledger.csv")
+            try:
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    ch02.main()
+                rows = ledger.load(ch02.RUN_LEDGER)
+            finally:
+                ch02.RUN_LEDGER = old
+        self.assertEqual(len(rows), 1)
+        for k in ledger.MATCH_KEYS:
+            self.assertTrue(rows[0][k], k)        # every match key is filled, quantisation too
+        self.assertIn("read back; differs on: nothing", buf.getvalue())
+
+    def test_data_check_reports_a_missing_route(self):
+        with tempfile.TemporaryDirectory() as d:
+            tickets, split, *_ = setup()
+            mlxdata.export(tickets, split, d)
+            self.assertEqual(debug.check_data(d), [])
+            p = os.path.join(d, "train.jsonl")
+            rows = debug.read_jsonl(p)
+            for r in rows:
+                if r["messages"][-1]["content"] == "faq":
+                    r["messages"][-1]["content"] = "refund"
+            open(p, "w", encoding="utf-8").write("\n".join(json.dumps(r) for r in rows) + "\n")
+            self.assertIn("DATA: route missing from train: faq (0 rows)", debug.check_data(d))
 
     def test_ch03_example_log_prints_the_two_lines_the_chapter_shows(self):
         import io, contextlib, ch03

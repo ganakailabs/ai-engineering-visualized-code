@@ -4,6 +4,10 @@
 # Whether the result loads in Ollama is an experiment: record success or the exact error.
 # Skip a step if it would take free space on / below 5 GiB.
 set -euo pipefail
+if [ "${SIZE:-1b}" != "1b" ]; then
+  echo "05_fuse_try.sh is for the recorded 1B run only; the 3B comparison stops at 04."
+  exit 2
+fi
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 # shellcheck disable=SC1091

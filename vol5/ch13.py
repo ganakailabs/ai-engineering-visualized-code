@@ -18,8 +18,9 @@ def main():
     open(os.path.join(D, "LICENSE"), "w").write("(copy of the Llama 3.2 Community License goes here)\n")
     open(os.path.join(D, "Notice"), "w").write(licence.NOTICE + "\n")
     open(os.path.join(D, "README.md"), "w").write("# Llama-Northwind-Triage\n\nBuilt with Llama\n")
-    print("after adding files, name 'Llama-Northwind-Triage-1b-v0':",
-          licence.check_release_folder(D, "Llama-Northwind-Triage-1b-v0", distributed=True) or "ok")
+    print("after adding files, name 'Llama-Northwind-Triage-1b-v0':")
+    for w in licence.check_release_folder(D, "Llama-Northwind-Triage-1b-v0", distributed=True) or ["ok"]:
+        print("  -", w)
     total, missing = licence.worksheet({"train_hours_per_run": None})
     print("worksheet with no inputs: missing", missing)
 

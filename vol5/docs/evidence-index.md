@@ -1,0 +1,114 @@
+# Vol 5 evidence index
+
+Dated 22 November 2026, Asia/Calcutta (IST); paths and status lines updated 5 December 2026. Every measured figure below is copied
+from `vol5/mac/run-records/` (Mac run of 21 November 2026 IST) or from the
+stdlib lab on Linux. Nothing here is inferred, rounded from another model, or
+filled from memory. Scores that depend on v0 labels are **provisional until
+author label review**. The sealed test was not opened and is not listed as a
+result.
+
+Canonical record: `vol5/mac/run-records/MEASURED-FACTS.txt`.
+
+## Labels and gates (still open)
+
+| Item | Status |
+| --- | --- |
+| Author review, pass 1 and pass 2, of all 48 v0 tickets | Not done. `review-log.csv` has a header only. The 27 TRAIN-split tickets are not "reviewed tickets". |
+| Dataset hash after applying the review log | Not applicable until review exists. Current authored hash is recorded in the data card when you run `ch03.py`. |
+| Sealed test (n=8) | Not opened. No sealed scores exist. A second open would be contaminated. |
+| 8-bit / 4-bit quantised comparison | Not run (disk at the 5 GiB floor). |
+| Second seed (7) | Not run (same disk floor). |
+| Ollama import | Not tried (same disk floor; `ollama` 0.40.14 version only). |
+| Official `mlx_lm.convert` of `meta-llama/Llama-3.2-1B-Instruct` | Failed: GatedRepoError 401 (no Hugging Face token). Wall 2.63 s real. |
+| Llama 3.2 3B comparison | Not run yet; planned on the Mac before publication (`SIZE=3b`, see `vol5/mac/README.md`). The measured student is 1B. |
+| Hugging Face login / authorised official download | Not done on the 21 November run. |
+
+## Machine and stack (21 November 2026 IST)
+
+Apple M4 Max, 14 CPUs, 36 GiB unified memory, macOS 26.2 (25C56), arch arm64.
+CPython 3.12.13 in the project venv (uv); mlx 0.32.4; mlx-lm 0.32.2.
+MLX device: `Device(gpu, 0)`. System Python 3.14.7 recorded only.
+Working folder on the Mac: `/Users/prateek/aiev-vol5/mac`.
+
+mlx-lm 0.32.2 requires Python >= 3.11 (PyPI metadata, checked 22 November 2026).
+The stdlib Linux labs remain Python 3.10+.
+
+## Model used
+
+Fallback, not the official convert: `mlx-community/Llama-3.2-1B-Instruct-bf16`,
+revision `863c846a9ac6fad4e49e1743d52984dff262e953`, already MLX (community
+conversion with mlx-lm 0.17.1). Llama 3.2 Community License still applies.
+`snapshot_download` wall 135.30 s real.
+Local tree: 2.310 GiB; `model.safetensors` sha256_12 `f5dc593b8936`.
+
+## Training (one LoRA run, seed 42)
+
+`mlx_lm.lora --model models/Llama-3.2-1B-Instruct-mlx --train --data data/v0 --iters 600 --batch-size 1 --mask-prompt --adapter-path adapters/Llama-Northwind-Triage-lora-1b-v0 --seed 42`
+
+Type: LoRA (not QLoRA). Trainable 0.456% (5.636M/1235.814M).
+Wall 120.57 s real. Peak RSS 2.557 GiB; peak memory footprint 3.263 GiB.
+Train loss iter 10 = 2.665, iter 600 = 0.000.
+Val loss iter 1 = 10.921; 200 = 0.003; 400 = 0.002; 600 = 0.001 (best = last).
+Adapter `adapters.safetensors` sha256_12 `feed15dfbc23`.
+
+`--mask-prompt` (mlx-lm 0.32.2) masks the prompt in the loss; the graded target
+is the assistant completion (the route label string), not "a single token" as a
+claim.
+
+## Scoring (greedy, max_tokens=8, template_id `055caa330b`)
+
+All rows below are provisional until label review.
+
+| Split | Control | Candidate (adapter) | Fused 16-bit vs adapter |
+| --- | --- | --- | --- |
+| Dev n=9 | 3/9, acc 0.333, Wilson 95% 0.12–0.65, critical 0/4, wall 2.4 s. All predicted delivery. | 9/9, acc 1.000, Wilson 95% 0.70–1.00, critical 0/4, wall 0.8 s. | 0 label or raw differences. |
+| Regression n=4 | 0/4, acc 0.000, Wilson 95% 0.00–0.49, critical 0/2, wall 0.3 s. All predicted delivery. | 2/4, acc 0.500, Wilson 95% 0.15–0.85, critical 0/2, wall 0.4 s. T001=refund, T037=refund, T044=refund (gold faq), T048=warranty (gold faq). | 0 label or raw differences. |
+| Combined dev+regression n=13 | 3/13, critical 0 | 11/13, critical 0 | same as candidate |
+
+Sealed n=8: not opened. Do not treat the n=13 combined set as the ship-rule set.
+
+### Paired win/loss table (computed 22 November 2026 from the jsonl + id lists)
+
+Dev ids, in recorded order: T005, T006, T012, T015, T021, T022, T023, T036, T038.
+
+| Cell | Dev (n=9) | Regression (n=4) | Combined (n=13) | Ids |
+| --- | ---: | ---: | ---: | --- |
+| Both right | 3 | 0 | 3 | T006, T022, T038 |
+| Both wrong | 0 | 2 | 2 | T044, T048 |
+| Only candidate right | 6 | 2 | 8 | Dev: T005, T012, T015, T021, T023, T036. Regression: T001, T037 |
+| Only control right | 0 | 0 | 0 | — |
+
+This table is the comparison. The two Wilson intervals on dev (0.12–0.65 vs
+0.70–1.00) happen not to overlap; that fact is descriptive and is not a paired
+test, and a non-overlap or a McNemar result would not by itself prove the
+five-point margin in the ship rule.
+
+Exact 95% upper bounds when 0 critical errors were seen (computed from the
+recorded zeros; too wide to use as a safety gate): 0/4 → 53%; 0/2 → 78%;
+0/13 → 21%.
+
+## Fuse and GGUF
+
+`mlx_lm.fuse` to `models/Llama-Northwind-Triage-1b-fused-v0`: worked.
+First GGUF try failed (`gguf_create failed`). Retry with `--save-path` and
+`--gguf-path ggml-model-f16.gguf`: worked.
+Fused `model.safetensors` sha256_12 `e9fbff5da7cc`; GGUF sha256_12 `4d5797b3963f`.
+
+`--dequantize` exists on `mlx_lm.fuse` in mlx-lm 0.32.2. A QLoRA adapter fused
+with `--dequantize` is not a recovery of the original full-precision base; this
+run was LoRA on already-bf16 community weights, so that path was not measured.
+
+## Out-of-task (plain chat, no router system prompt)
+
+`label_collapse` base: []. `label_collapse` adapter: []. Both still produced
+sentences, not bare route labels. G2 stayed "12 multiplied by 4 is 48."
+
+## Stdlib lab (Linux, no Mac required)
+
+Toy student, keyword control, manifest, decision and sealed-box machinery run
+under `python3 -m unittest discover -s tests -v` from `vol5/`. Those
+printed figures are [SIM]. The decision reports two lines, the quality gate and the
+release evidence; ship needs a passed gate and a complete record, and blank evidence
+means not yet. The author review checker requires both pass 1 and
+pass 2. The manifest checker rejects placeholder wording, not only the exact
+string `RECORD-ON-MAC`. The student is invoked only if the release check passed.

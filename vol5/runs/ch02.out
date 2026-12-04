@@ -6,6 +6,8 @@ THIS RUN:
   dataset_hash=906c8de2a834
   split_id=northwind-v0
   template_id=055caa330b
+  quantisation=none (python stub, no weights)
   n=9
   result=0.889; 1
-compare THIS RUN to HISTORY? differs on: base, template_id, decoding, runtime, runtime_version, hardware, split_id, dataset_hash, quantisation
+saved to runs/ledger.csv and read back; differs on: nothing
+compare saved row to HISTORY? differs on: base, template_id, decoding, runtime, runtime_version, hardware, split_id, dataset_hash, quantisation

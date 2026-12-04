@@ -11,6 +11,12 @@ distributed=True. Re-read the licence before you publish anything. Not legal
 advice."""
 import os
 
+# The first two lines of the Agreement as published in meta-llama/llama-models at
+# models/llama3_2/LICENSE (checked 5 December 2026 IST). The check looks for both;
+# it does not compare the whole text, so a real release still copies the full file.
+AGREEMENT_LINES = ("LLAMA 3.2 COMMUNITY LICENSE AGREEMENT",
+                   "Llama 3.2 Version Release Date: September 25, 2024")
+
 NOTICE = ("Llama 3.2 is licensed under the Llama 3.2 Community License, "
           "Copyright \u00a9 Meta Platforms, Inc. All Rights Reserved.")
 
@@ -19,8 +25,11 @@ def check_release_folder(folder, model_name, distributed):
     why = []
     if not distributed:
         return ["not distributed: checks still worth doing before anyone shares it"]
-    if not os.path.exists(os.path.join(folder, "LICENSE")):
+    lic = os.path.join(folder, "LICENSE")
+    if not os.path.exists(lic):
         why.append("missing LICENSE (copy of the Llama 3.2 Community License)")
+    elif not all(x in open(lic, encoding="utf-8").read() for x in AGREEMENT_LINES):
+        why.append("LICENSE lacks the Agreement title and release-date lines")
     p = os.path.join(folder, "Notice")
     if not os.path.exists(p):
         why.append("missing Notice file")

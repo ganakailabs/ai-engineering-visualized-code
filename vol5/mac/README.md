@@ -21,3 +21,40 @@ Order:
 8. `05_fuse_try.sh`: fuse, try GGUF export, record what happened.
 
 Keep `LICENSE`, `Notice` and a README showing "Built with Llama" beside any adapter.
+
+## The 3B comparison (to run before Vol 5 is published)
+
+The same recipe on Llama 3.2 3B Instruct, so the book can compare a 3B adapter with the
+recorded 1B one on the same data, template and decoding. Every script that takes part
+reads `SIZE` (from `size.sh`); with `SIZE` unset it behaves exactly as on 21 November 2026,
+so the 1B records are never overwritten. 3B records get `3b` in their names
+(`model-source-3b.txt`, `control-3b-*`, `train-3b-v0.*`, `candidate-3b-*`).
+
+Disk first. The mlx-community bf16 copy of the 3B model is about 6.0 GiB (6,434,709,914
+bytes listed on Hugging Face, checked 5 December 2026 IST), and `01_install_convert.sh`
+stops unless about 8 GiB is free with the 5 GiB floor kept. The 1B run ended with 5.2 GiB
+free, so free space first (for example by moving the 1B fused model and GGUF, about
+4.6 GiB, off the disk) and keep every record in `run-records/`.
+
+From `~/aiev-vol5/mac`:
+
+```bash
+df -h /                                   # need about 8 GiB free before starting
+SIZE=3b bash 01_install_convert.sh         # official 3B convert, or the mlx-community bf16 fallback
+SIZE=3b bash 02_control.sh                 # untuned 3B on dev and the regression box
+SIZE=3b bash 03_train.sh                   # same flags as the 1B run, 3B base
+SIZE=3b bash 04_eval_adapter.sh            # 3B adapter on the same dev and regression rows
+source .venv-vol5/bin/activate
+python out_of_task_mlx.py --model models/Llama-3.2-3B-Instruct-mlx \
+  --out run-records/out-of-task-base-3b.json
+python out_of_task_mlx.py --model models/Llama-3.2-3B-Instruct-mlx \
+  --adapter adapters/Llama-Northwind-Triage-lora-3b-v0 \
+  --out run-records/out-of-task-adapter-3b.json
+df -h / | tee -a run-records/disk.log
+```
+
+If `03_train.sh` runs out of memory, follow the fallbacks it prints, one at a time, and keep
+every log (for example `SIZE=3b RUN=layers8 NUM_LAYERS=8 bash 03_train.sh`, then the same
+`SIZE` and `RUN` for `04_eval_adapter.sh`). `05_fuse_try.sh` is for the 1B run only. Do
+not open the sealed test. Training time and peak memory for 3B are not known until this
+run records them in `train-3b-v0.log` and `train-3b-v0.meta`.

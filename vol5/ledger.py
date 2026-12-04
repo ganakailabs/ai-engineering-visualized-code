@@ -71,3 +71,9 @@ def save_json(rec, path):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=2, sort_keys=True)
         f.write("\n")
+
+
+def load(path=LEDGER):
+    """Read a ledger back as a list of row dicts (all values are strings)."""
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))

@@ -7,6 +7,9 @@ memory, training time and the dev score.
     python3 vol5/solutions/ch06_solution.py                 # check the recorded run, then self-test
     python3 vol5/solutions/ch06_solution.py RUN_A RUN_B     # compare two run-record folders
 
+On the Mac, the second run is: RUN=layers4 NUM_LAYERS=4 bash mac/03_train.sh, then
+RUN=layers4 bash mac/04_eval_adapter.sh. The first run stays untouched in run-records/.
+
 A run folder holds train-1b-v0.meta, train-1b-v0.log (the /usr/bin/time -l output) and
 candidate-1b-dev.score.txt, as written by mac/03_train.sh and mac/04_eval_adapter.sh.
 Only one run is recorded in this edition, so no second-run numbers appear here: the self-test
@@ -50,8 +53,13 @@ def read_run(folder):
             "dev_right": int(acc.group(2)), "dev_n": int(acc.group(1))}
 
 
+# Flags that name where output goes, not what was trained: a second run needs its own folder.
+OUTPUT_ONLY = {"--adapter-path"}
+
+
 def compare(a, b):
-    diff = {k for k in set(a["flags"]) | set(b["flags"]) if a["flags"].get(k) != b["flags"].get(k)}
+    diff = {k for k in set(a["flags"]) | set(b["flags"])
+            if k not in OUTPUT_ONLY and a["flags"].get(k) != b["flags"].get(k)}
     return diff
 
 
@@ -64,7 +72,8 @@ def show(name, r):
 def write_fixture(folder, num_layers, wall, peak, right):
     os.makedirs(folder)
     cmd = ("mlx_lm.lora --model m --train --data d --iters 600 --batch-size 1 --mask-prompt "
-           "--adapter-path a --seed 42" + (f" --num-layers {num_layers}" if num_layers else ""))
+           "--adapter-path a" + (f"-layers{num_layers}" if num_layers else "") + " --seed 42"
+           + (f" --num-layers {num_layers}" if num_layers else ""))
     open(os.path.join(folder, "train-1b-v0.meta"), "w").write(f"command: {cmd}\n")
     open(os.path.join(folder, "train-1b-v0.log"), "w").write(
         f"      {wall} real\n          {peak - 1}  maximum resident set size\n          {peak}  peak memory footprint\n")
@@ -77,7 +86,7 @@ if len(sys.argv) == 3:
     show("run B", b)
     diff = compare(a, b)
     print("flags that differ:", sorted(diff) or "none")
-    assert diff == {"--num-layers"}, "only --num-layers may differ for this exercise"
+    assert diff == {"--num-layers"}, "only --num-layers may differ for this exercise (--adapter-path may differ: it is an output folder)"
     print("ch06 solution: OK")
     sys.exit(0)
 
@@ -96,6 +105,7 @@ with tempfile.TemporaryDirectory() as d:
     fe["flags"]["--iters"] = "300"
     assert compare(fa, fe) == {"--num-layers", "--iters"}      # a second changed flag is caught
 print("self-test on a synthetic fixture passed (format check only; those numbers are not measurements).")
-print("No second run is recorded in this edition. Run mac/03_train.sh with --num-layers 4 into a new "
-      "folder, then pass both folders to this script.")
+print("No second run is recorded in this edition. On the Mac, from vol5/mac, run "
+      "'RUN=layers4 NUM_LAYERS=4 bash 03_train.sh' and 'RUN=layers4 bash 04_eval_adapter.sh', then pass "
+      "run-records and run-records/layers4 to this script.")
 print("ch06 solution: OK")

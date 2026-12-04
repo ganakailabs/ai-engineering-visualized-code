@@ -28,7 +28,7 @@ Canonical record: `vol5/mac/run-records/MEASURED-FACTS.txt`.
 Apple M4 Max, 14 CPUs, 36 GiB unified memory, macOS 26.2 (25C56), arch arm64.
 CPython 3.12.13 in the project venv (uv); mlx 0.32.4; mlx-lm 0.32.2.
 MLX device: `Device(gpu, 0)`. System Python 3.14.7 recorded only.
-Working folder on the Mac: `/Users/prateek/aiev-vol5/mac`.
+Working folder on the Mac: `~/aiev-vol5/mac`.
 
 mlx-lm 0.32.2 requires Python >= 3.11 (PyPI metadata, checked 22 November 2026).
 The stdlib Linux labs remain Python 3.10+.

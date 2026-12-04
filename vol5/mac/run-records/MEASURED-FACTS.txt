@@ -1,7 +1,7 @@
 Vol 5 Mac run — measured facts
 Date: 2026-11-21, times in Asia/Calcutta (IST)
 Machine: Apple M4 Max, 14 CPUs, memory_bytes=38654705664 (36 GiB unified), macOS 26.2 (25C56), arch arm64
-Working folder: /Users/prateek/aiev-vol5/mac
+Working folder: ~/aiev-vol5/mac
 Python venv: CPython 3.12.13 via uv; mlx==0.32.4, mlx-lm==0.32.2
 MLX device: Device(gpu, 0)
 System python (recorded only): Python 3.14.7 at /opt/homebrew/bin/python3

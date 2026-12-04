@@ -16,4 +16,4 @@ Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
 /dev/disk3s1s1   926Gi    17Gi   5.2Gi    77%    453k   54M    1%   /
 Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
 /dev/disk3s1s1   926Gi    17Gi   5.2Gi    77%    453k   54M    1%   /
-7.6G	/Users/prateek/aiev-vol5
+7.6G	~/aiev-vol5

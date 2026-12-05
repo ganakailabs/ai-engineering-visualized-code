@@ -1,0 +1,103 @@
+Loading pretrained model
+Loading datasets
+Training
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────╮
+│    model           [1mmodels/Llama-3.2-3B-Instruct-mlx[0m                          │
+│    type            [1mlora · 16 layers · rank 8[0m                                 │
+│    dataset         [1mdata/v0[0m                                                   │
+│    optimizer       [1madam · lr 1.0e-05[0m                                         │
+│    batch · iters   [1m1 · 600[0m                                                   │
+│    max seq         [1m2,048[0m                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.216% (6.947M/3212.750M)
+  [1miter   train_loss     tok/s     tokens[0m
+     1    [1mval[0m [1m12.964[0m    1.65s
+    10    [1m5.012 ▼[0m    [1m   11[0m      0.0k
+    20    [1m0.275 ▼[0m    [1m   13[0m      0.1k
+    30    [1m0.022 ▼[0m    [1m   11[0m      0.1k
+    40    [1m0.120 ▲[0m    [1m   10[0m      0.1k
+    50    [1m0.032 ▼[0m    [1m   13[0m      0.2k
+    60    [1m0.034 ▲[0m    [1m   12[0m      0.2k
+    70    [1m0.005 ▼[0m    [1m   12[0m      0.2k
+    80    [1m0.009 ▲[0m    [1m   13[0m      0.3k
+    90    [1m0.002 ▼[0m    [1m   13[0m      0.3k
+   100    [1m0.005 ▲[0m    [1m   11[0m      0.3k
+  [1msave[0m  0000100_adapters.safetensors
+   110    [1m0.003 ▼[0m    [1m   12[0m      0.4k
+   120    [1m0.002 ▼[0m    [1m   13[0m      0.4k
+   130    [1m0.001 ▼[0m    [1m   13[0m      0.4k
+   140    [1m0.002 ▲[0m    [1m   12[0m      0.5k
+   150    [1m0.001 ▼[0m    [1m   10[0m      0.5k
+   160    [1m0.001 ▲[0m    [1m   14[0m      0.5k
+   170    [1m0.002 ▲[0m    [1m   13[0m      0.6k
+   180    [1m0.001 ▼[0m    [1m   11[0m      0.6k
+   190    [1m0.001 ▲[0m    [1m   11[0m      0.6k
+   200    [1mval[0m [1m0.071[0m    1.36s
+   200    [1m0.001 ▼[0m    [1m   14[0m      0.7k
+  [1msave[0m  0000200_adapters.safetensors
+   210    [1m0.001 ▲[0m    [1m   11[0m      0.7k
+   220    [1m0.001 ▲[0m    [1m   13[0m      0.7k
+   230    [1m0.001 ▼[0m    [1m   12[0m      0.8k
+   240    [1m0.001 ▼[0m    [1m   13[0m      0.8k
+   250    [1m0.001 ▲[0m    [1m   13[0m      0.8k
+   260    [1m0.001 ▼[0m    [1m   13[0m      0.9k
+   270    [1m0.001 ▲[0m    [1m   12[0m      0.9k
+   280    [1m0.001 ▲[0m    [1m   13[0m      0.9k
+   290    [1m0.001 ▼[0m    [1m   10[0m      1.0k
+   300    [1m0.001 ▲[0m    [1m   12[0m      1.0k
+  [1msave[0m  0000300_adapters.safetensors
+   310    [1m0.000 ▼[0m    [1m   13[0m      1.0k
+   320    [1m0.001 ▲[0m    [1m   11[0m      1.1k
+   330    [1m0.000 ▼[0m    [1m   11[0m      1.1k
+   340    [1m0.001 ▲[0m    [1m   12[0m      1.1k
+   350    [1m0.000 ▼[0m    [1m   13[0m      1.2k
+   360    [1m0.000 ▼[0m    [1m   11[0m      1.2k
+   370    [1m0.000 ▼[0m    [1m   13[0m      1.2k
+   380    [1m0.001 ▲[0m    [1m   13[0m      1.3k
+   390    [1m0.000 ▼[0m    [1m   12[0m      1.3k
+   400    [1mval[0m [1m0.095[0m    1.36s
+   400    [1m0.000 ▲[0m    [1m   12[0m      1.3k
+  [1msave[0m  0000400_adapters.safetensors
+   410    [1m0.001 ▲[0m    [1m   12[0m      1.4k
+   420    [1m0.000 ▼[0m    [1m   11[0m      1.4k
+   430    [1m0.000 ▼[0m    [1m   10[0m      1.4k
+   440    [1m0.000 ▼[0m    [1m   13[0m      1.4k
+   450    [1m0.000 ▲[0m    [1m   12[0m      1.5k
+   460    [1m0.001 ▲[0m    [1m   11[0m      1.5k
+   470    [1m0.000 ▼[0m    [1m   11[0m      1.5k
+   480    [1m0.000 ▲[0m    [1m   12[0m      1.6k
+   490    [1m0.000 ▼[0m    [1m   13[0m      1.6k
+   500    [1m0.000 ▼[0m    [1m   11[0m      1.6k
+  [1msave[0m  0000500_adapters.safetensors
+   510    [1m0.000 ▼[0m    [1m   13[0m      1.7k
+   520    [1m0.000 ▼[0m    [1m   14[0m      1.7k
+   530    [1m0.000 ▲[0m    [1m   11[0m      1.7k
+   540    [1m0.000 ▼[0m    [1m   10[0m      1.8k
+   550    [1m0.000 ▼[0m    [1m   12[0m      1.8k
+   560    [1m0.000 ▲[0m    [1m   10[0m      1.8k
+   570    [1m0.000 ▼[0m    [1m   10[0m      1.9k
+   580    [1m0.000 ▲[0m    [1m   11[0m      1.9k
+   590    [1m0.000 ▼[0m    [1m   11[0m      1.9k
+   600    [1mval[0m [1m0.110[0m    2.07s
+   600    [1m0.000 ▲[0m    [1m    9[0m      2.0k
+  [1msave[0m  0000600_adapters.safetensors
+[1mtrain[0m ██████████████████████████████ [1m100%[0m · [1m  600[0m/600
+
+      179.85 real        20.90 user        31.29 sys
+          4500733952  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              441179  page reclaims
+                 284  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                6393  voluntary context switches
+              377671  involuntary context switches
+        246237486823  instructions retired
+        111265654837  cycles elapsed
+          7604131312  peak memory footprint

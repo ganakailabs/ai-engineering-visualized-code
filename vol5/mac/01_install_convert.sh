@@ -26,13 +26,13 @@ disk_ok() {
   local label="$1" need_gb="${2:-0}"
   local avail
   avail="$(df -g / | awk 'NR==2 {print $4}')"
-  echo "disk_check ${label}: $(df -h / | tail -1)  avail_gi=${avail} need_gi=${need_gb}" | tee -a run-records/disk.log
-  if [ "${avail}" -lt 5 ]; then
-    echo "STOP: free space on / is ${avail} GiB, already below the 5 GiB floor." | tee -a run-records/disk.log
+  echo "disk_check ${label}: $(df -h / | tail -1)  avail_gi=${avail} need_gi=${need_gb}" | tee -a ${DISK_LOG}
+  if [ "${avail}" -lt "${FLOOR_GB}" ]; then
+    echo "STOP: free space on / is ${avail} GiB, already below the ${FLOOR_GB} GiB floor." | tee -a ${DISK_LOG}
     exit 2
   fi
-  if [ "${need_gb}" -gt 0 ] && [ "$((avail - need_gb))" -lt 5 ]; then
-    echo "STOP: need about ${need_gb} GiB and only ${avail} GiB free; would go below 5 GiB." | tee -a run-records/disk.log
+  if [ "${need_gb}" -gt 0 ] && [ "$((avail - need_gb))" -lt "${FLOOR_GB}" ]; then
+    echo "STOP: need about ${need_gb} GiB and only ${avail} GiB free; would go below ${FLOOR_GB} GiB." | tee -a ${DISK_LOG}
     exit 2
   fi
 }
@@ -52,9 +52,9 @@ fi
 source .venv-vol5/bin/activate
 # uv venvs may ship without pip unless --seed is used; uv pip works either way.
 uv pip install --python .venv-vol5/bin/python "mlx-lm[train]==0.32.2"
-python -c "import mlx, mlx_lm, mlx.core as mx; print('mlx', getattr(mlx, '__version__', '?')); print('mlx_lm', getattr(mlx_lm, '__version__', '?')); print('device', mx.default_device())" | tee -a run-records/mac.txt
-python -c "import sys; print('venv_python', sys.version.replace('\n',' '))" | tee -a run-records/mac.txt
-uv pip freeze --python .venv-vol5/bin/python | grep -i -E '^(mlx|mlx-lm)==' | tee -a run-records/mac.txt
+python -c "import mlx, mlx_lm, mlx.core as mx; print('mlx', getattr(mlx, '__version__', '?')); print('mlx_lm', getattr(mlx_lm, '__version__', '?')); print('device', mx.default_device())" | tee -a ${MAC_REC}
+python -c "import sys; print('venv_python', sys.version.replace('\n',' '))" | tee -a ${MAC_REC}
+uv pip freeze --python .venv-vol5/bin/python | grep -i -E '^(mlx|mlx-lm)==' | tee -a ${MAC_REC}
 
 if [ "${SIZE}" = "3b" ]; then NEED_GB=8; else NEED_GB=3; fi
 disk_ok "after-venv-before-model" "${NEED_GB}"

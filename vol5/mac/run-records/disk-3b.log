@@ -1,0 +1,5 @@
+disk_check before-venv: /dev/disk3s1s1   926Gi    17Gi    13Gi    56%    453k  140M    0%   /  avail_gi=13 need_gi=3
+disk_check after-venv-before-model: /dev/disk3s1s1   926Gi    17Gi    13Gi    56%    453k  140M    0%   /  avail_gi=13 need_gi=8
+disk_check before-community-download: /dev/disk3s1s1   926Gi    17Gi    14Gi    56%    453k  142M    0%   /  avail_gi=13 need_gi=8
+disk_check after-model: /dev/disk3s1s1   926Gi    17Gi   7.6Gi    69%    453k   79M    1%   /  avail_gi=7 need_gi=0
+disk_check before-train: /dev/disk3s1s1   926Gi    17Gi   7.5Gi    70%    453k   79M    1%   / avail_gi=7

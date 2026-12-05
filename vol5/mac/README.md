@@ -22,13 +22,19 @@ Order:
 
 Keep `LICENSE`, `Notice` and a README showing "Built with Llama" beside any adapter.
 
-## The 3B comparison (to run before Vol 5 is published)
+## The 3B comparison (run 5 December 2026 IST)
 
 The same recipe on Llama 3.2 3B Instruct, so the book can compare a 3B adapter with the
 recorded 1B one on the same data, template and decoding. Every script that takes part
 reads `SIZE` (from `size.sh`); with `SIZE` unset it behaves exactly as on 21 November 2026,
 so the 1B records are never overwritten. 3B records get `3b` in their names
 (`model-source-3b.txt`, `control-3b-*`, `train-3b-v0.*`, `candidate-3b-*`).
+
+Status: the comparison was run on 5 December 2026 IST with `run_3b_chain.sh`
+(01, 02, 03, 04 and the out-of-task check, `SIZE=3b FLOOR_GB=2`). The records are the
+`*-3b-*` files in `run-records/`, summarised in `run-records/MEASURED-FACTS-3B.txt`.
+`FLOOR_GB` (default 5) sets the free-space floor the disk checks use; the 3B run used 2.
+The 3B fused model and GGUF were not made (7.2 GiB free after the run).
 
 Disk first. The mlx-community bf16 copy of the 3B model is about 6.0 GiB (6,434,709,914
 bytes listed on Hugging Face, checked 5 December 2026 IST), and `01_install_convert.sh`
@@ -56,5 +62,4 @@ df -h / | tee -a run-records/disk.log
 If `03_train.sh` runs out of memory, follow the fallbacks it prints, one at a time, and keep
 every log (for example `SIZE=3b RUN=layers8 NUM_LAYERS=8 bash 03_train.sh`, then the same
 `SIZE` and `RUN` for `04_eval_adapter.sh`). `05_fuse_try.sh` is for the 1B run only. Do
-not open the sealed test. Training time and peak memory for 3B are not known until this
-run records them in `train-3b-v0.log` and `train-3b-v0.meta`.
+not open the sealed test. Training time and peak memory for 3B are in `train-3b-v0.log` and `train-3b-v0.meta`.

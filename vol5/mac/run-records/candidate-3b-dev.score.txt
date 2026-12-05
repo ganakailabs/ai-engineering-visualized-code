@@ -1,0 +1,7 @@
+candidate dev: n=9 right=8 acc=0.889 (Wilson 95% 0.56-0.98)
+  per class: delivery=3/3 refund=2/2 warranty=1/2 faq=2/2
+  critical (money->faq): 0 of 4 money questions
+  damaged-on-arrival -> refund: 1/1  unparsed: 0
+  0 critical in 4: exact 95% upper bound 53%, too wide for a useful safety conclusion
+ids: T005=refund T006=delivery T012=faq T015=refund T021=refund T022=delivery T023=warranty T036=faq T038=delivery
+NOTE: provisional — training and scores use unreviewed v0 ticket labels.

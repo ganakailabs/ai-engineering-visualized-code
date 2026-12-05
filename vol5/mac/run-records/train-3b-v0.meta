@@ -1,0 +1,4 @@
+start: 2026-12-05 05:37:53 IST
+command: mlx_lm.lora --model models/Llama-3.2-3B-Instruct-mlx --train --data data/v0 --iters 600 --batch-size 1 --mask-prompt --adapter-path adapters/Llama-Northwind-Triage-lora-3b-v0 --seed 42
+end: 2026-12-05 05:40:53 IST
+adapters.safetensors bytes=27811400 sha256=926512e84a8fb58b9c6d49a11f22f014460f195159754a8ca86226763a033fef sha256_12=926512e84a8f

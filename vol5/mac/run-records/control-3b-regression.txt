@@ -1,0 +1,1 @@
+model=models/Llama-3.2-3B-Instruct-mlx adapter=None n=4 right=2 wall_s=1.2 (greedy, max_tokens=8)

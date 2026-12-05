@@ -30,9 +30,9 @@ if [ -f "${ADAPTER}/adapters.safetensors" ] && [ "${OVERWRITE:-0}" != "1" ]; the
   exit 3
 fi
 avail="$(df -g / | awk 'NR==2 {print $4}')"
-echo "disk_check before-train: $(df -h / | tail -1) avail_gi=${avail}" | tee -a run-records/disk.log
-if [ "${avail}" -lt 5 ]; then
-  echo "STOP: free space on / is ${avail} GiB, below the 5 GiB floor."
+echo "disk_check before-train: $(df -h / | tail -1) avail_gi=${avail}" | tee -a ${DISK_LOG}
+if [ "${avail}" -lt "${FLOOR_GB}" ]; then
+  echo "STOP: free space on / is ${avail} GiB, below the ${FLOOR_GB} GiB floor."
   exit 2
 fi
 # Printed before training: with set -e a failed training run ends the script at once.

@@ -1,0 +1,22 @@
+[05:33:37 IST] driver disk_check before-01: /dev/disk3s1s1   926Gi    17Gi    13Gi    56%    453k  140M    0%   / avail_gi=13
+[05:33:37 IST] driver START 01
+[05:37:41 IST] driver END 01 rc=0
+[05:37:41 IST] driver disk_check before-02: /dev/disk3s1s1   926Gi    17Gi   7.6Gi    69%    453k   79M    1%   / avail_gi=7
+[05:37:41 IST] driver START 02
+[05:37:53 IST] driver END 02 rc=0
+[05:37:53 IST] driver disk_check before-03: /dev/disk3s1s1   926Gi    17Gi   7.5Gi    70%    453k   79M    1%   / avail_gi=7
+[05:37:53 IST] driver START 03
+[05:40:53 IST] driver END 03 rc=0
+[05:40:53 IST] driver disk_check before-04: /dev/disk3s1s1   926Gi    17Gi   7.2Gi    71%    453k   75M    1%   / avail_gi=7
+[05:40:53 IST] driver START 04
+[05:41:05 IST] driver END 04 rc=0
+[05:41:05 IST] driver disk_check before-out-of-task: /dev/disk3s1s1   926Gi    17Gi   7.2Gi    71%    453k   75M    1%   / avail_gi=7
+label collapse: []
+label collapse: []
+models/Llama-3.2-3B-Instruct-mlx/model-00001-of-00002.safetensors bytes=5368478882 sha256=b475af8535933afaf9393b30c6bcb4bfede59586b16ecdd010e7da8a83dfc95b sha256_12=b475af853593
+models/Llama-3.2-3B-Instruct-mlx/model-00002-of-00002.safetensors bytes=1057050089 sha256=9b2903fa2b3728423f6442c0dc667db645906fb113c9d0cd794faeb820cc82d3 sha256_12=9b2903fa2b37
+adapters/Llama-Northwind-Triage-lora-3b-v0/adapters.safetensors bytes=27811400 sha256=926512e84a8fb58b9c6d49a11f22f014460f195159754a8ca86226763a033fef sha256_12=926512e84a8f
+tree models/Llama-3.2-3B-Instruct-mlx bytes=6434712469 gib=5.993
+tree adapters/Llama-Northwind-Triage-lora-3b-v0 bytes=194680806 gib=0.181
+[05:41:32 IST] driver disk_check final: /dev/disk3s1s1   926Gi    17Gi   7.2Gi    71%    453k   75M    1%   / avail_gi=7
+DRIVER DONE

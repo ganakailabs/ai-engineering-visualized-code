@@ -1,0 +1,4 @@
+{"row": 0, "gold": "refund", "pred": "refund", "raw": "refund"}
+{"row": 1, "gold": "refund", "pred": "refund", "raw": "refund"}
+{"row": 2, "gold": "faq", "pred": "faq", "raw": "faq"}
+{"row": 3, "gold": "faq", "pred": "warranty", "raw": "warranty"}

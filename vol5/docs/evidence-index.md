@@ -1,6 +1,6 @@
 # Vol 5 evidence index
 
-Dated 22 November 2026, Asia/Calcutta (IST); paths and status lines updated 5 December 2026. Every measured figure below is copied
+Dated 22 November 2026, Asia/Calcutta (IST); paths and status lines updated 5 December 2026 (3B run added the same day). Every measured figure below is copied
 from `vol5/mac/run-records/` (Mac run of 21 November 2026 IST) or from the
 stdlib lab on Linux. Nothing here is inferred, rounded from another model, or
 filled from memory. Scores that depend on v0 labels are **provisional until
@@ -20,7 +20,7 @@ Canonical record: `vol5/mac/run-records/MEASURED-FACTS.txt`.
 | Second seed (7) | Not run (same disk floor). |
 | Ollama import | Not tried (same disk floor; `ollama` 0.40.14 version only). |
 | Official `mlx_lm.convert` of `meta-llama/Llama-3.2-1B-Instruct` | Failed: GatedRepoError 401 (no Hugging Face token). Wall 2.63 s real. |
-| Llama 3.2 3B comparison | Not run yet; planned on the Mac before publication (`SIZE=3b`, see `vol5/mac/README.md`). The measured student is 1B. |
+| Llama 3.2 3B comparison | Run on the Mac on 5 December 2026 IST; see the 3B section below and `vol5/mac/run-records/MEASURED-FACTS-3B.txt`. Provisional. The 3B fused model and GGUF were not made (disk floor). |
 | Hugging Face login / authorised official download | Not done on the 21 November run. |
 
 ## Machine and stack (21 November 2026 IST)
@@ -87,12 +87,38 @@ Exact 95% upper bounds when 0 critical errors were seen (computed from the
 recorded zeros; too wide to use as a safety gate): 0/4 → 53%; 0/2 → 78%;
 0/13 → 21%.
 
+## Llama 3.2 3B comparison (Mac run, 5 December 2026 IST)
+
+Canonical record: `vol5/mac/run-records/MEASURED-FACTS-3B.txt`. The 1B records above
+were not changed. Same recipe, same ticket splits, same template (`055caa330b`).
+Provisional until author label review; sealed test not opened.
+
+Base: fallback `mlx-community/Llama-3.2-3B-Instruct-bf16`, revision
+`6d88ba43024fef71b10e52e101c7cd4598322601` (official `meta-llama` convert failed,
+401, no login used). Training wall 179.85 s real (1B: 120.57 s); maximum resident
+set 4,500,733,952 bytes; peak memory footprint 7,604,131,312 bytes (7.082 GiB; 1B:
+3.263 GiB); no memory fallbacks. Val loss iter 1 = 12.964; 200 = 0.071 (best);
+400 = 0.095; 600 = 0.110. Adapter `adapters.safetensors` sha256_12 `926512e84a8f`.
+
+| Dev+regression n=13 | Right | Critical (money to faq) |
+| --- | ---: | ---: |
+| 1B control | 3 | 0 |
+| 1B adapter | 11 | 0 |
+| 3B control | 8 | 0 |
+| 3B adapter | 11 | 0 |
+
+3B control to 3B adapter (paired): both right 8; both wrong 2 (T015, T048);
+only adapter right 3 (T012, T036, T044); only control right 0.
+1B adapter vs 3B adapter (paired): both right 10; both wrong 1 (T048); only 3B
+adapter right 1 (T044); only 1B adapter right 1 (T015). 3B was not better here.
+
 ## Fuse and GGUF
 
 `mlx_lm.fuse` to `models/Llama-Northwind-Triage-1b-fused-v0`: worked.
 First GGUF try failed (`gguf_create failed`). Retry with `--save-path` and
 `--gguf-path ggml-model-f16.gguf`: worked.
 Fused `model.safetensors` sha256_12 `e9fbff5da7cc`; GGUF sha256_12 `4d5797b3963f`.
+(1B only. No 3B fused model or GGUF was made.)
 
 `--dequantize` exists on `mlx_lm.fuse` in mlx-lm 0.32.2. A QLoRA adapter fused
 with `--dequantize` is not a recovery of the original full-precision base; this

@@ -1,0 +1,5 @@
+2026-12-05 20:26:55 IST disk_check before-q8: /dev/disk3s1s1   926Gi    17Gi    11Gi    61%    453k  115M    0%   / avail_gi=10 need_gi=2
+2026-12-05 20:27:05 IST disk_check before-q4: /dev/disk3s1s1   926Gi    17Gi   9.6Gi    64%    453k  100M    0%   / avail_gi=9 need_gi=2
+2026-12-05 20:27:13 IST disk_check after-quant: /dev/disk3s1s1   926Gi    17Gi   8.9Gi    66%    453k   93M    0%   / avail_gi=8 need_gi=0
+2026-12-05 20:27:13 IST disk_check before-ollama: /dev/disk3s1s1   926Gi    17Gi   8.9Gi    66%    453k   93M    0%   / avail_gi=8 need_gi=3
+2026-12-05 20:28:45 IST disk_check before-ollama-st: /dev/disk3s1s1   926Gi    17Gi   4.2Gi    80%    453k   44M    1%   / avail_gi=4 need_gi=3

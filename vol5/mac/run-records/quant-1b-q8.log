@@ -1,0 +1,33 @@
+start: 2026-12-05 20:26:55 IST
+command: mlx_lm.convert --hf-path models/Llama-Northwind-Triage-1b-fused-v0 --mlx-path models/Llama-Northwind-Triage-1b-q8-v0 -q --q-bits 8 --q-group-size 64 --q-mode affine
+[INFO] Loading
+[INFO] Using dtype: bfloat16
+[INFO] Quantizing
+[INFO] Quantized model with 8.500 bits per weight.
+        5.10 real         1.45 user         2.48 sys
+          2282045440  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              278928  page reclaims
+                 372  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2167  voluntary context switches
+              113014  involuntary context switches
+         23081712131  instructions retired
+         10028635854  cycles elapsed
+          3571420160  peak memory footprint
+end: 2026-12-05 20:27:00 IST
+models/Llama-Northwind-Triage-1b-q8-v0/model.safetensors bytes=1313157695 sha256_12=0956ed2f0b8e
+tree models/Llama-Northwind-Triage-1b-q8-v0 bytes=1330399220 gib=1.239
+        "group_size": 64,
+        "bits": 8,
+        "mode": "affine"
+        "group_size": 64,
+        "bits": 8,
+        "mode": "affine"

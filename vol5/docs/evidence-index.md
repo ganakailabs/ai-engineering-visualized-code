@@ -1,6 +1,6 @@
 # Vol 5 evidence index
 
-Dated 22 November 2026, Asia/Calcutta (IST); paths and status lines updated 5 December 2026 (3B run added the same day). Every measured figure below is copied
+Dated 22 November 2026, Asia/Calcutta (IST); paths and status lines updated 5 December 2026 (3B, quantisation and Ollama runs added the same day). Every measured figure below is copied
 from `vol5/mac/run-records/` (Mac run of 21 November 2026 IST) or from the
 stdlib lab on Linux. Nothing here is inferred, rounded from another model, or
 filled from memory. Scores that depend on v0 labels are **provisional until
@@ -16,9 +16,9 @@ Canonical record: `vol5/mac/run-records/MEASURED-FACTS.txt`.
 | Author review, pass 1 and pass 2, of all 48 v0 tickets | Not done. `review-log.csv` has a header only. The 27 TRAIN-split tickets are not "reviewed tickets". |
 | Dataset hash after applying the review log | Not applicable until review exists. Current authored hash is recorded in the data card when you run `ch03.py`. |
 | Sealed test (n=8) | Not opened. No sealed scores exist. A second open would be contaminated. |
-| 8-bit / 4-bit quantised comparison | Not run (disk at the 5 GiB floor). |
+| 8-bit / 4-bit quantised comparison | Run 5 December 2026 IST; see the quantisation section below and `vol5/mac/run-records/MEASURED-FACTS-QUANT.txt`. Provisional. |
 | Second seed (7) | Not run (same disk floor). |
-| Ollama import | Not tried (same disk floor; `ollama` 0.40.14 version only). |
+| Ollama import | Tried 5 December 2026 IST (Ollama 0.40.19): `ollama create` from the GGUF worked, but the model failed to load (invalid gguf type for tokenizer.ggml.token_type). No Ollama labels; the safetensors import stopped at the disk floor. |
 | Official `mlx_lm.convert` of `meta-llama/Llama-3.2-1B-Instruct` | Failed: GatedRepoError 401 (no Hugging Face token). Wall 2.63 s real. |
 | Llama 3.2 3B comparison | Run on the Mac on 5 December 2026 IST; see the 3B section below and `vol5/mac/run-records/MEASURED-FACTS-3B.txt`. Provisional. The 3B fused model and GGUF were not made (disk floor). |
 | Hugging Face login / authorised official download | Not done on the 21 November run. |
@@ -111,6 +111,22 @@ set 4,500,733,952 bytes; peak memory footprint 7,604,131,312 bytes (7.082 GiB; 1
 only adapter right 3 (T012, T036, T044); only control right 0.
 1B adapter vs 3B adapter (paired): both right 10; both wrong 1 (T048); only 3B
 adapter right 1 (T044); only 1B adapter right 1 (T015). 3B was not better here.
+
+## Quantisation and Ollama (Mac run, 5 December 2026 IST)
+
+Canonical record: `vol5/mac/run-records/MEASURED-FACTS-QUANT.txt`. From the fused 16-bit
+1B model; `mlx_lm.convert -q --q-bits 8|4 --q-group-size 64 --q-mode affine` (mlx-lm 0.32.2
+reported 8.500 and 4.501 bits per weight). Provisional; sealed test not opened.
+
+| Width | model.safetensors bytes | Dev n=9 | Regression n=4 | Critical | Labels changed vs 16-bit (n=13) |
+| --- | ---: | --- | --- | ---: | ---: |
+| 16-bit fused (21 Nov) | 2,471,645,521 | 9/9 | 2/4 | 0 | — |
+| 8-bit | 1,313,157,695 | 9/9 | 2/4 | 0 | 0 |
+| 4-bit | 695,284,180 | 9/9 | 2/4 | 0 | 0 |
+
+Ollama 0.40.19: `ollama create` from `ggml-model-f16.gguf` worked (19.12 s); the first
+request failed with "error loading model vocabulary: invalid gguf type for
+tokenizer.ggml.token_type". The Ollama-vs-mlx-lm label comparison was not measured.
 
 ## Fuse and GGUF
 

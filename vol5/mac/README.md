@@ -36,19 +36,25 @@ Status: the comparison was run on 5 December 2026 IST with `run_3b_chain.sh`
 `FLOOR_GB` (default 5) sets the free-space floor the disk checks use; the 3B run used 2.
 The 3B fused model and GGUF were not made (7.2 GiB free after the run).
 
-Disk first. The mlx-community bf16 copy of the 3B model is about 6.0 GiB (6,434,709,914
-bytes listed on Hugging Face, checked 5 December 2026 IST), and `01_install_convert.sh`
-stops unless about 8 GiB is free with the 5 GiB floor kept. The 1B run ended with 5.2 GiB
-free, so free space first (for example by moving the 1B fused model and GGUF, about
-4.6 GiB, off the disk) and keep every record in `run-records/`.
+Disk and the floor. The mlx-community bf16 copy of the 3B model is 6,434,712,469 bytes
+(5.993 GiB, measured on the Mac). `01_install_convert.sh` and `03_train.sh` stop when free space (whole GiB) is below
+`FLOOR_GB`. Before the 3B download, `01` also stops when free space minus 8 GiB would be
+below `FLOOR_GB`. The default floor is 5 GiB. The 3B run of 5 December 2026 IST started
+with 13 GiB free and was run with `FLOOR_GB=2` to leave a margin on a tight disk (it
+ended with 7.2 GiB free). `FLOOR_GB=2 SIZE=3b bash run_3b_chain.sh` runs the whole chain below and logs each
+disk check to `run-records/run-3b-driver.log`. Never lower the floor below what you can
+afford to lose, and keep every record in `run-records/`. 3B records use
+`disk-3b.log` and `mac-3b.txt`, so the 1B `disk.log` and `mac.txt` are never appended to.
+
+The commands below are the same steps by hand.
 
 From `~/aiev-vol5/mac`:
 
 ```bash
-df -h /                                   # need about 8 GiB free before starting
-SIZE=3b bash 01_install_convert.sh         # official 3B convert, or the mlx-community bf16 fallback
+df -h /                                   # with the default FLOOR_GB=5, about 8 GiB of room
+FLOOR_GB=2 SIZE=3b bash 01_install_convert.sh         # official 3B convert, or the mlx-community bf16 fallback
 SIZE=3b bash 02_control.sh                 # untuned 3B on dev and the regression box
-SIZE=3b bash 03_train.sh                   # same flags as the 1B run, 3B base
+FLOOR_GB=2 SIZE=3b bash 03_train.sh                   # same flags as the 1B run, 3B base
 SIZE=3b bash 04_eval_adapter.sh            # 3B adapter on the same dev and regression rows
 source .venv-vol5/bin/activate
 python out_of_task_mlx.py --model models/Llama-3.2-3B-Instruct-mlx \
@@ -56,10 +62,25 @@ python out_of_task_mlx.py --model models/Llama-3.2-3B-Instruct-mlx \
 python out_of_task_mlx.py --model models/Llama-3.2-3B-Instruct-mlx \
   --adapter adapters/Llama-Northwind-Triage-lora-3b-v0 \
   --out run-records/out-of-task-adapter-3b.json
-df -h / | tee -a run-records/disk.log
+df -h / | tee -a run-records/disk-3b.log
 ```
 
 If `03_train.sh` runs out of memory, follow the fallbacks it prints, one at a time, and keep
 every log (for example `SIZE=3b RUN=layers8 NUM_LAYERS=8 bash 03_train.sh`, then the same
 `SIZE` and `RUN` for `04_eval_adapter.sh`). `05_fuse_try.sh` is for the 1B run only. Do
 not open the sealed test. Training time and peak memory for 3B are in `train-3b-v0.log` and `train-3b-v0.meta`.
+
+## Quantisation and Ollama (run 5 December 2026 IST)
+
+- `FLOOR_GB=3 bash 06_quantise.sh`: 8-bit and 4-bit copies of the fused 1B model with
+  `mlx_lm.convert -q --q-bits 8|4 --q-group-size 64 --q-mode affine`, each scored on dev and
+  regression with `score_mlx.py`; labels compared with the fused 16-bit run. Records:
+  `run-records/quant-*`.
+- `FLOOR_GB=3 bash 07_ollama_compare.sh`: `ollama create` from the fused GGUF, then
+  `ollama_score.py` (same prompt string, raw, temperature 0, 8 tokens). On Ollama 0.40.19
+  the import worked but the model failed to load (`ollama-1b.log`,
+  `ollama-1b-gguf-error.txt`), so no Ollama labels exist.
+- `07b_ollama_safetensors.sh`: the same comparison from the safetensors folder. Not run:
+  it stopped at its disk check (4.2 GiB free).
+- Summary: `run-records/MEASURED-FACTS-QUANT.txt`. Nothing here opens the sealed test.
+

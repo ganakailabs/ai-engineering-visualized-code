@@ -1,0 +1,37 @@
+Vol 5 Mac run: Ch 10 quantisation and Ch 12 Ollama import (1B student)
+Date: 2026-12-05, Asia/Calcutta (IST). Scripts: 06_quantise.sh, 07_ollama_compare.sh,
+ollama_score.py (07b_ollama_safetensors.sh stopped at its disk check). Chain log: quant-chain.out.
+Machine and stack: same Apple M4 Max, 36 GiB, macOS 26.2; mlx 0.32.4, mlx-lm 0.32.2.
+Free-space floor for this run: 3 GiB (FLOOR_GB=3). Working folder: ~/aiev-vol5/mac.
+PROVISIONAL: every score uses the unreviewed v0 ticket labels. Sealed test not opened.
+
+Ch 10: quantisation of the fused 16-bit model (models/Llama-Northwind-Triage-1b-fused-v0)
+- commands: mlx_lm.convert --hf-path models/Llama-Northwind-Triage-1b-fused-v0
+  --mlx-path models/Llama-Northwind-Triage-1b-q8-v0 -q --q-bits 8 --q-group-size 64 --q-mode affine
+  (and the same with --q-bits 4 and -q4-v0). config.json: bits 8 / 4, group_size 64, mode affine.
+- 8-bit: convert 5.10 s real; max RSS 2,282,045,440 bytes; peak memory footprint 3,571,420,160 bytes;
+  mlx-lm printed "Quantized model with 8.500 bits per weight".
+  model.safetensors 1,313,157,695 bytes, sha256_12 0956ed2f0b8e; tree 1,330,399,220 bytes (1.239 GiB).
+- 4-bit: convert 2.66 s real; max RSS 2,551,578,624 bytes; peak memory footprint 2,560,559,504 bytes;
+  "Quantized model with 4.501 bits per weight".
+  model.safetensors 695,284,180 bytes, sha256_12 cbc1e637a60e; tree 712,525,704 bytes (0.664 GiB).
+- scores (score_mlx.py, template 055caa330b, greedy, max_tokens=8; wall = scoring loop after load,
+  no warm-up, as for the 16-bit rows):
+  8-bit dev 9/9, critical 0 of 4, unparsed 0, wall 0.8 s; regression 2/4, critical 0 of 2, wall 0.2 s
+  4-bit dev 9/9, critical 0 of 4, unparsed 0, wall 0.5 s; regression 2/4, critical 0 of 2, wall 0.2 s
+  dev+regression: 8-bit 11/13, 4-bit 11/13, critical 0 (16-bit fused: 11/13, critical 0)
+- labels changed vs fused 16-bit (n=13): 8-bit 0, 4-bit 0 (quant-1b-changed.txt)
+
+Ch 12: Ollama import of the fused GGUF (ggml-model-f16.gguf, sha256_12 4d5797b3963f)
+- ollama --version 0.40.19 (was 0.40.14 on 21 Nov 2026)
+- ollama create northwind-triage-1b-f16:v0 -f ollama/Modelfile (FROM the GGUF, temperature 0):
+  succeeded, 19.12 s real; ollama list: id a8619253df1b, 2.5 GB.
+- First generate request failed: HTTP 500, "error loading model vocabulary: invalid gguf type for
+  tokenizer.ggml.token_type" (ollama-1b-gguf-error.txt). So no Ollama labels exist and the
+  Ollama-vs-mlx-lm label comparison was NOT measured.
+- Second path (import the fused safetensors folder) not run: free space was 4.2 GiB after the
+  import, below the 3 GiB floor plus about 3 GiB needed (07b stopped at its disk check).
+- The imported model was left in place (no deletions).
+
+Disk: 11 GiB free before (20:26:55 IST), 9.6 GiB before 4-bit, 8.9 GiB after quantisation,
+4.2 GiB after the Ollama import (20:28:45 IST).

@@ -20,7 +20,7 @@ def main():
     # Toy-lab values only. A Mac release fills revision, runtime and hashes
     # from the measured run; placeholders must not pass check().
     m = {"name": "Llama-Northwind-Triage-1b-v0 (example name)",
-         "base": "meta-llama/Llama-3.2-1B-Instruct", "base_revision": "RECORD-ON-MAC",
+         "base": "meta-llama/Llama-3.2-1B-Instruct", "base_revision": "not-yet-downloaded",
          "template_id": mlxdata.template_id(), "artifact": "runs/toy-student-v0.json",
          "artifact_hash": manifest.file_hash(art), "format": "adapter",
          "quantisation": "none", "runtime": "python-stub",

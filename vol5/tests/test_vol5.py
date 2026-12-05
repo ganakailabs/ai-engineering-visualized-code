@@ -181,8 +181,8 @@ class AuditFixes(unittest.TestCase):
         m2 = dict(m, base_revision="(revision filled in after the Mac download)")
         why = manifest.check(m2, dict(served, base_revision=m2["base_revision"]))
         self.assertTrue(any("placeholder" in w for w in why))
-        m3 = dict(m, base_revision="RECORD-ON-MAC")
-        why = manifest.check(m3, dict(served, base_revision="RECORD-ON-MAC"))
+        m3 = dict(m, base_revision="not-yet-downloaded")
+        why = manifest.check(m3, dict(served, base_revision="not-yet-downloaded"))
         self.assertTrue(any("placeholder" in w for w in why))
 
     def test_decide_blank_evidence_is_not_yet(self):

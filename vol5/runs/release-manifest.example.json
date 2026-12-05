@@ -2,7 +2,7 @@
   "artifact": "runs/toy-student-v0.json",
   "artifact_hash": "b7335b4a2238",
   "base": "meta-llama/Llama-3.2-1B-Instruct",
-  "base_revision": "RECORD-ON-MAC",
+  "base_revision": "not-yet-downloaded",
   "dataset_hash": "906c8de2a834",
   "fallback": "untuned control",
   "format": "adapter",

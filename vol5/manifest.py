@@ -23,6 +23,7 @@ COMPARE = ("base", "base_revision", "template_id", "artifact_hash",
 # Non-empty wording that is still a placeholder, not a measured value.
 _PLACEHOLDER_MARKERS = (
     "record-on-mac",
+    "not-yet-downloaded",
     "filled in after",
     "placeholder",
     "todo",

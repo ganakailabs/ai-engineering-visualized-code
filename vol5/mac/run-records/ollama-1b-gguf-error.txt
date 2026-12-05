@@ -1,0 +1,2 @@
+{"error":"llama-server process has terminated: exit status 1: error loading model: error loading model vocabulary: invalid gguf type for tokenizer.ggml.token_type\nerror loading model: error loading model vocabulary: invalid gguf type for tokenizer.ggml.token_type"}
+2026-12-05 20:28:45 IST

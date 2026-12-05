@@ -112,6 +112,13 @@ class Vol5(unittest.TestCase):
         ps = [json.loads(x) for x in open(os.path.join(HERE, "data", "pairs", "pairs-v0.jsonl"))]
         self.assertEqual(pairs.validate(ps), [])
         self.assertTrue(debug.check_format({"template_id": "a"}, {"template_id": "b"}))
+        # A required field missing (or empty) on both sides is a finding, not a match.
+        self.assertTrue(debug.check_format({}, {}))
+        self.assertTrue(debug.check_format({"template_id": "a", "chat_template": ""},
+                                           {"template_id": "a", "chat_template": ""}))
+        same = {"template_id": "a", "chat_template": "tokenizer default"}
+        self.assertEqual(debug.check_format(same, dict(same)), [])
+        self.assertEqual(len(debug.check_format(same, dict(same, template_id="b"))), 1)
 
 
 

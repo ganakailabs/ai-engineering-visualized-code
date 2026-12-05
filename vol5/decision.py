@@ -59,9 +59,12 @@ def quality_gate(control, candidate, rule=RULE):
 def two_line(control, candidate, missing, sealed_clean=True, rule=RULE):
     """Quality gate and release evidence as two separate lines, plus the overall verdict.
 
-    missing: the record lines still blank. A failed quality gate is "don't ship" even
-    while evidence is incomplete (an inferior experiment need not be finished to be
-    dropped); "ship" needs a passed gate, a clean sealed set and no blank lines."""
+    One order (Chapter 14): (1) is the quality evidence valid and available? No sealed
+    result gives "not measured" and the verdict is "not yet". (2) Does the quality gate
+    pass? (3) Is the release record complete? missing: the release lines still blank
+    (packaging, cost, licence). A valid failed quality gate is "don't ship" even while
+    release lines are blank (an inferior experiment need not be finished to be dropped);
+    "ship" needs a passed gate, a clean sealed set and no blank lines."""
     q, qwhy = quality_gate(control, candidate, rule)
     if not sealed_clean:
         missing = list(missing) + ["sealed set reopened"]

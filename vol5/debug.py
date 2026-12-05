@@ -43,12 +43,25 @@ def check_data(folder, near=0.6, routes=ROUTES):
     return found
 
 
-def check_format(train_rec, serve_rec):
-    """The prompt contract at serving must match the one at training."""
-    found = []
-    for k in ("template_id", "system_prompt_hash", "chat_template"):
-        if train_rec.get(k) != serve_rec.get(k):
-            found.append(f"FORMAT: {k} differs (train={train_rec.get(k)!r} serve={serve_rec.get(k)!r})")
+FORMAT_KEYS = ("template_id", "chat_template")   # template_id already hashes the system prompt
+
+
+def check_format(train_rec, serve_rec, keys=FORMAT_KEYS):
+    """The prompt contract at serving must match the one at training.
+
+    A required field that is missing or empty in either record is a finding of its
+    own, reported before any comparison: two missing values must never pass as a
+    match (None == None). mlxdata.template_id() hashes the format and the system
+    prompt, so a changed system prompt shows up as a template_id difference."""
+    found = [f"FORMAT: {k} missing or empty in {side} record"
+             for k in keys
+             for side, rec in (("train", train_rec), ("serve", serve_rec))
+             if not str(rec.get(k) or "").strip()]
+    if found:
+        return found
+    for k in keys:
+        if train_rec[k] != serve_rec[k]:
+            found.append(f"FORMAT: {k} differs (train={train_rec[k]!r} serve={serve_rec[k]!r})")
     return found
 
 

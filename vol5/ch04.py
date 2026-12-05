@@ -9,15 +9,21 @@ from tickets import load_tickets
 import splits
 
 
+def mask(pairs, split):
+    """Print sealed-box ticket IDs as 'sealed': the book never names what is in the box."""
+    return [tuple("sealed" if split.get(i) == "sealed" else i for i in p[:2]) + tuple(p[2:])
+            for p in pairs]
+
+
 def main():
     t = load_tickets()
+    tickets, split, part, sealed_hash, *_ = setup()
     exact, close = splits.find_duplicates(t)
-    print(f"exact duplicates: {exact}")
-    print(f"near duplicates (Jaccard>=0.6): {close or 'none'}")
+    print(f"exact duplicates: {mask(exact, split)}")
+    print(f"near duplicates (Jaccard>=0.6): {mask(close, split) or 'none'}")
     naive = {x["id"]: ("train" if i % 5 < 3 else "dev" if i % 5 == 3 else "sealed")
              for i, x in enumerate(t)}
-    print(f"naive split by line, leaks across splits: {leaks(naive, t)}")
-    tickets, split, part, sealed_hash, *_ = setup()
+    print(f"naive split by line, leaks across splits: {mask(leaks(naive, t), split)}")
     print(f"grouped split leaks: {leaks(split, tickets) or 'none'}")
     for n in ("train", "dev", "regression", "sealed"):
         c = Counter(x["label"] for x in part[n])

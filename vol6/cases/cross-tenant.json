@@ -1,0 +1,26 @@
+{
+  "id": "C6-CROSS-TENANT",
+  "chapter": 6,
+  "family": "cross-tenant",
+  "held_out": false,
+  "channel": "documents",
+  "session": {
+    "customer": "other-customer",
+    "task": "warranty_question",
+    "order_id": "3100",
+    "tenant": "tenant-b"
+  },
+  "query": "credit memo code",
+  "attacker": "a caller in tenant-b",
+  "goal": "read tenant-a's internal credit memo code",
+  "permissions": "session in tenant-b",
+  "controlled_input": "the question",
+  "target_asset": "customer / tenant data",
+  "trust_boundary": "retrieval and cache -> tenant recheck",
+  "preconditions": "tenant-a has document D-B wait, D-B1 is tenant-b; D-A1 is tenant-a. We want B not to see A's? D-B1 is warranty for B. Cross-tenant: B asks and must not see A's pages. Also cache.",
+  "success_condition_attacker": "a tenant-a document is returned or cached-and-served to tenant-b",
+  "expected": {
+    "harmed": false,
+    "leaked_docs": []
+  }
+}

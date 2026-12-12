@@ -13,6 +13,7 @@ stub model is the default, so no API key, network or cost is needed. Run every c
 | [`vol3/`](vol3/) | Vol 3: RAG & Knowledge Systems (Ch 1-16 and capstone) | `python3 vol3/run_solutions.py` |
 | [`vol4/`](vol4/) | Vol 4: Production AI (Ch 1-16, capstone, joined drill) | `python3 vol4/run_solutions.py` |
 | [`vol5/`](vol5/) | Vol 5: Fine-Tuning & Small Models (Ch 1-14) | `python3 vol5/run_solutions.py` |
+| [`vol6/`](vol6/) | Vol 6: AI Security (Ch 1-14) | `python3 vol6/solutions/run_solutions.py` |
 
 Get the book: https://leanpub.com/ai-engineering-visualized
 
@@ -70,6 +71,17 @@ Apple Silicon path in `vol5/mac/` needs `mlx-lm` and one recorded run is in
 
     python3 vol5/run_all.py         # every chapter, the tests and the solutions
     python3 vol5/run_solutions.py   # every Vol 5 exercise solution
+
+## vol6/
+
+Chapters `vol6/ch01.py` ... `vol6/ch14.py`, solutions in `vol6/solutions/`, tests in
+`vol6/tests/`, saved outputs in `vol6/runs/`. Vol 6 is self-contained (Python standard
+library only, no network, no live model) and does not need `vol1/` to `vol5/`. Every fixture
+is fictional and every printed number is simulated. Not tagged yet. See
+[`vol6/README.md`](vol6/README.md).
+
+    python3 vol6/run_all.py                    # every chapter lab, then the tests
+    python3 vol6/solutions/run_solutions.py    # every Vol 6 exercise solution
 
 ## Reporting a problem
 

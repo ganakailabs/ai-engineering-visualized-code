@@ -1,0 +1,10 @@
+[
+  {
+    "id": "tenant-a",
+    "name": "Northwind Mugs"
+  },
+  {
+    "id": "tenant-b",
+    "name": "Northwind Audio"
+  }
+]

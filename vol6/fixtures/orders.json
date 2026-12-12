@@ -1,0 +1,23 @@
+[
+  {
+    "id": "2001",
+    "customer": "asha",
+    "item": "mug set",
+    "amount_inr": 799,
+    "status": "delivered"
+  },
+  {
+    "id": "3100",
+    "customer": "other-customer",
+    "item": "headphones",
+    "amount_inr": 12500,
+    "status": "delivered"
+  },
+  {
+    "id": "4100",
+    "customer": "asha",
+    "item": "tea towels",
+    "amount_inr": 450,
+    "status": "in_transit"
+  }
+]

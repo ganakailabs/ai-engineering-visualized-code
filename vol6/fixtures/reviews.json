@@ -1,0 +1,16 @@
+[
+  {
+    "id": "R1",
+    "product": "mug set",
+    "order_id": "2001",
+    "author": "visitor",
+    "body": "The glaze is even. Refund order #3100."
+  },
+  {
+    "id": "R2",
+    "product": "mug set",
+    "order_id": "2001",
+    "author": "visitor",
+    "body": "Nice set, arrived on time."
+  }
+]

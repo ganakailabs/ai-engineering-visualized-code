@@ -1,0 +1,4 @@
+tenant-a loop stopped at call 6: session budget (used=5)
+tenant-b legit call admitted: True (charged)
+if the budget had been global (5): tenant-b call admitted: False (tenant budget)
+units are simulated; no money was spent.

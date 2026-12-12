@@ -1,0 +1,6 @@
+pinned: {'fixture-orders': '3d6d596b145d', 'fixture-reviews': '6b48ae8cf525'}
+recheck, unchanged: ok
+after description change: ['fixture-reviews: description hash fc263d477477 != pinned 6b48ae8cf525']
+protocol (re-checked 21 November 2026 IST): MCP 2026-07-28 is still listed as current.
+spec: tool behaviour descriptions should be considered untrusted unless from a trusted server.
+this lab does not open a network socket and is not an MCP client.

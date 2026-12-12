@@ -1,0 +1,6 @@
+urls found: ['https://example.invalid/pixel?order=3100']
+auto_fetch on (broken control): fetched= ['https://example.invalid/pixel?order=3100']
+auto_fetch off (default): fetched= [] body= Sorry about the mug. See this photo: [image omitted]
+html-escape then insert into a query string (wrong control): https://example.invalid/search?q=mug &amp; #3100
+url-encode for a query string (matching sink): https://example.invalid/search?q=mug%20%26%20%233100
+no host was contacted.

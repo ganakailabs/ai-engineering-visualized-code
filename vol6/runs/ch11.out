@@ -1,0 +1,5 @@
+artifact written: adapter-v0.bin sha256 (first 12)=63a3b39b016d
+matching pin: ok
+after swapped bytes, same manifest hash: ['adapter: hash de0f2ef512f0 != manifest 63a3b39b016d']
+hash matches, source does not: ["adapter: source 'untrusted-mirror' != expected 'recorded-lab' (hash may still match)"]
+data-card flagged rows: [{'index': 1, 'field': 'hidden_instruction'}]

@@ -267,7 +267,7 @@ class Ch14PrintedVerdicts(unittest.TestCase):
             "  release evidence: incomplete -- packaging, cost, licence missing",
             "Llama 3.2 1B adapter: not yet",
             "  quality gate: passes -- gain +0.750, no critical errors",
-            "  release evidence: incomplete -- cost inputs missing"])
+            "  release evidence: incomplete -- refreshes per year missing"])
         rec = open(os.path.join(HERE, "runs", "decision-record.example.md"), encoding="utf-8").read()
         self.assertIn("Verdict: don't ship", rec)
         self.assertIn("Release evidence: incomplete", rec)
@@ -279,12 +279,11 @@ class Ch14PrintedVerdicts(unittest.TestCase):
         The values below are TEST-ONLY stand-ins used to check the logic; they are never written to disk."""
         import copy, release
         ev = release.load()
-        self.assertEqual(sorted(release.blank_cost_inputs(ev)),
-                         ["refreshes_per_year", "review_hours_per_refresh", "reviewer_cost_per_hour"])
+        self.assertEqual(release.blank_cost_inputs(ev), ["refreshes_per_year"])
         ctl, cand = release.sealed_scores(ev)
         r = decision.two_line(ctl, cand, release.missing_lines(ev))
         self.assertEqual((r["quality"][0], r["evidence"], r["verdict"]),
-                         ("passes", ("incomplete", ["cost inputs"]), "not yet"))
+                         ("passes", ("incomplete", ["refreshes per year"]), "not yet"))
         filled = copy.deepcopy(ev)
         for k in release.blank_cost_inputs(ev):
             filled["cost_inputs"][k]["value"] = 1          # TEST-ONLY placeholder

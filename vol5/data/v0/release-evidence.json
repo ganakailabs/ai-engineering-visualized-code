@@ -1,24 +1,82 @@
 {
   "_note": "Inputs to the Chapter 14 decision record for the Llama 3.2 1B adapter. Every entry says where it came from. status: measured | sourced | assumption | AWAITING-AUTHOR. A value of null is blank; a blank line means not yet, never fine. Currency is INR. Nothing here is a hypothetical filled in to reach a verdict.",
   "sealed": {
-    "date_ist": "2026-12-13", "open_number": 1, "n": 8, "source": "mac/run-records/MEASURED-FACTS-SEALED.txt",
-    "control": {"right": 2, "critical": 0}, "candidate": {"right": 8, "critical": 0}
+    "date_ist": "2026-12-13",
+    "open_number": 1,
+    "n": 8,
+    "source": "mac/run-records/MEASURED-FACTS-SEALED.txt",
+    "control": {
+      "right": 2,
+      "critical": 0
+    },
+    "candidate": {
+      "right": 8,
+      "critical": 0
+    }
   },
   "vol3_fixtures": {
-    "date_ist": "2026-12-14", "n": 18, "source": "mac/run-records/MEASURED-FACTS-VOL3-FIXTURES.txt",
-    "rubric": "data/vol3-fixtures/vol3-fixtures-rubric.json", "rubric_sha256_12": "92658ded9572",
+    "date_ist": "2026-12-14",
+    "n": 18,
+    "source": "mac/run-records/MEASURED-FACTS-VOL3-FIXTURES.txt",
+    "rubric": "data/vol3-fixtures/vol3-fixtures-rubric.json",
+    "rubric_sha256_12": "92658ded9572",
     "rubric_status": "draft by Grok Bot, not author-reviewed",
-    "control": {"sensible": 4, "critical": 0}, "candidate": {"sensible": 11, "critical": 0}
+    "control": {
+      "sensible": 4,
+      "critical": 0
+    },
+    "candidate": {
+      "sensible": 11,
+      "critical": 0
+    }
   },
   "cost_inputs": {
-    "train_hours_per_run": {"value": 0.0335, "status": "measured", "date": "2026-11-21", "source": "120.57 s real for one 600-iter LoRA run (mac/run-records/MEASURED-FACTS.txt), divided by 3600"},
-    "runs_per_refresh": {"value": 1, "status": "measured", "date": "2026-11-21", "source": "one LoRA run (seed 42) produced the candidate (Chapter 13)"},
-    "refreshes_per_year": {"value": null, "status": "AWAITING-AUTHOR", "source": "Prateek's own number: how many times a year Northwind would retrain"},
-    "review_hours_per_refresh": {"value": null, "status": "AWAITING-AUTHOR", "source": "Prateek's own estimate, labelled as an estimate: hours to review the labels for one refresh"},
-    "reviewer_cost_per_hour": {"value": null, "status": "AWAITING-AUTHOR", "source": "Prateek's own estimate, labelled as an estimate (INR per hour)"},
-    "machine_cost_per_hour": {"value": 39.99, "status": "assumption", "date": "2026-12-14",
-      "source": "Author's assumption, sourced: price INR 319,900 (Apple part MX2G3HN/A, MacBook Pro 14-inch, M4 Max 14-core CPU / 32-core GPU, 36 GB, 1 TB; cashify.in listing dated 2 Dec 2026; Apple India's own store no longer lists this chip) divided by 4 years (Apple's Product Environmental Report for this MacBook Pro, 30 Oct 2024: four-year use for macOS devices) times 2,000 machine hours a year (assumption: one full-time work year). Electricity is not included: no sourced draw or tariff."},
-    "storage_gb": {"value": 7.6, "status": "measured", "date": "2026-11-21", "source": "whole ~/aiev-vol5 folder after the run: 7.6G (mac/run-records/disk.log)"},
-    "storage_cost_per_gb_month": {"value": 0.0, "status": "assumption", "date": "2026-12-14", "source": "Author's assumption: the files stay on the Mac's own disk, whose price is already in machine_cost_per_hour"}
+    "train_hours_per_run": {
+      "value": 0.0335,
+      "status": "measured",
+      "date": "2026-11-21",
+      "source": "120.57 s real for one 600-iter LoRA run (mac/run-records/MEASURED-FACTS.txt), divided by 3600"
+    },
+    "runs_per_refresh": {
+      "value": 1,
+      "status": "measured",
+      "date": "2026-11-21",
+      "source": "one LoRA run (seed 42) produced the candidate (Chapter 13)"
+    },
+    "refreshes_per_year": {
+      "value": null,
+      "status": "AWAITING-AUTHOR",
+      "source": "Prateek's own number: how many times a year Northwind would retrain"
+    },
+    "review_hours_per_refresh": {
+      "value": 0.5,
+      "status": "assumption",
+      "date": "2026-12-14",
+      "source": "Author's estimate, not timed: about 15 minutes per pass, two passes, for the 48 tickets (Prateek Singh, 14 Dec 2026 IST)"
+    },
+    "reviewer_cost_per_hour": {
+      "value": 3500,
+      "status": "assumption",
+      "date": "2026-12-14",
+      "source": "Author's assumption: his published 1:1 mentoring rate on ganak.ai/mentoring, December 2026: Foundations package INR 14,000 for 4 sessions of 60 minutes = INR 3,500 per hour (US$37.50 on the Global rate, as stated by the author)"
+    },
+    "machine_cost_per_hour": {
+      "value": 39.99,
+      "status": "assumption",
+      "date": "2026-12-14",
+      "source": "Author's assumption, sourced: price INR 319,900 (Apple part MX2G3HN/A, MacBook Pro 14-inch, M4 Max 14-core CPU / 32-core GPU, 36 GB, 1 TB; cashify.in listing dated 2 Dec 2026; Apple India's own store no longer lists this chip) divided by 4 years (Apple's Product Environmental Report for this MacBook Pro, 30 Oct 2024: four-year use for macOS devices) times 2,000 machine hours a year (assumption: one full-time work year). Electricity is not included: no sourced draw or tariff."
+    },
+    "storage_gb": {
+      "value": 7.6,
+      "status": "measured",
+      "date": "2026-11-21",
+      "source": "whole ~/aiev-vol5 folder after the run: 7.6G (mac/run-records/disk.log)"
+    },
+    "storage_cost_per_gb_month": {
+      "value": 0.0,
+      "status": "assumption",
+      "date": "2026-12-14",
+      "source": "Author's assumption: the files stay on the Mac's own disk, whose price is already in machine_cost_per_hour"
+    }
   }
 }

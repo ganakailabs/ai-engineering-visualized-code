@@ -36,7 +36,7 @@ def missing_lines(ev):
         out.append("Vol 3 fixtures")
     total, missing = licence.worksheet(cost_inputs(ev))
     if total is None:
-        out.append("cost inputs")
+        out.extend(k.replace("_", " ") for k in missing)
     return out
 
 

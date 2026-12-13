@@ -3,4 +3,4 @@ toy vs stub on sealed (n=8): don't ship
   release evidence: incomplete -- packaging, cost, licence missing
 Llama 3.2 1B adapter: not yet
   quality gate: passes -- gain +0.750, no critical errors
-  release evidence: incomplete -- cost inputs missing
+  release evidence: incomplete -- refreshes per year missing

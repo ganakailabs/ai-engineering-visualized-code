@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Score the adapter on the same dev split with the same template and decoding.
-# Also scores the held-out regression box (n=4). Labels are unreviewed v0 drafts.
+# Also scores the held-out regression box (n=4). Labels are the v0 labels (author-reviewed 13 December 2026, no change).
 # For a second run, use the same RUN name you gave 03_train.sh:
 #   RUN=layers4 bash 04_eval_adapter.sh
 # For the 3B comparison, SIZE=3b bash 04_eval_adapter.sh (records candidate-3b-*).

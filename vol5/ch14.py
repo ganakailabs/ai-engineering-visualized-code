@@ -1,4 +1,4 @@
-"""Chapter 14: the decision record. [SIM for the toy; NOT YET for the Mac run]"""
+"""Chapter 14: the decision record. [SIM for the toy; REC numbers for the Mac run]"""
 import os
 
 import toytrain
@@ -19,9 +19,13 @@ def main():
     # Two lines, not one: the quality gate on the scores, and whether the release record is
     # complete. The toy has scores but no packaging, cost or licence evidence.
     toy = two_line(sc, sk, ["packaging", "cost", "licence"])
-    # The Llama adapter has a recorded training run, but its sealed test has not been opened
-    # and its labels are not reviewed: no quality result yet, and the evidence is incomplete.
-    llama = two_line(sc, None, ["sealed result", "label review"])
+    # The Llama 3.2 1B adapter: the author review is complete (48 of 48, no label changed) and
+    # the sealed test was opened once, clean, on 2026-12-13 (mac/run-records/MEASURED-FACTS-SEALED.txt,
+    # aggregate numbers only). The quality gate passes on those numbers; the release record
+    # still has blank lines (cost inputs, Vol 3 regression fixtures), so the verdict stays not yet.
+    llama_control = {"n": 8, "acc": 0.250, "critical": []}      # 2/8, 0 critical errors
+    llama_cand = {"n": 8, "acc": 1.000, "critical": []}         # 8/8, 0 critical errors
+    llama = two_line(llama_control, llama_cand, ["cost inputs", "Vol 3 fixtures"])
     for name, r in ((f"toy vs stub on sealed (n={sk['n']})", toy), ("Llama 3.2 1B adapter", llama)):
         print(f"{name}: {r['verdict']}")
         print(f"  quality gate: {r['quality'][0]} -- {'; '.join(r['quality'][1])}")
@@ -34,7 +38,8 @@ def main():
            f"- Quality gate: {toy['quality'][0]} ({'; '.join(why)})",
            f"- Release evidence: incomplete ({', '.join(toy['evidence'][1])} missing)",
            f"- Verdict: {v}",
-           "- Real verdict for the Llama 3.2 adapter: not yet (quality gate not measured: sealed test not opened; review pending)"]
+           "- Real verdict for the Llama 3.2 1B adapter: not yet (quality gate passes on the sealed test, "
+           "opened once; release evidence incomplete: cost inputs, Vol 3 fixtures)"]
     with open(os.path.join(HERE, "runs", "decision-record.example.md"), "w") as f:
         f.write("\n".join(rec) + "\n")
 

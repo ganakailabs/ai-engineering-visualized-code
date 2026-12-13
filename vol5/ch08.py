@@ -1,7 +1,7 @@
 """Chapter 8: a teacher's labels, reviewed before a student learns from them. [SIM]
 
 The teacher is a stub with one planted mistake. Labels used as 'reviewed' are the
-book's draft fixture labels, standing in for the author's review."""
+book's fixture labels (author-reviewed in December 2026, no change)."""
 import teacher
 import toytrain
 from lab import setup

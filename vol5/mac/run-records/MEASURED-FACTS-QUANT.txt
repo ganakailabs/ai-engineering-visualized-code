@@ -35,3 +35,5 @@ Ch 12: Ollama import of the fused GGUF (ggml-model-f16.gguf, sha256_12 4d5797b39
 
 Disk: 11 GiB free before (20:26:55 IST), 9.6 GiB before 4-bit, 8.9 GiB after quantisation,
 4.2 GiB after the Ollama import (20:28:45 IST).
+
+Note, 2026-12-13 IST: the author review of all 48 tickets (Prateek Singh, 13 December 2026) changed no label; dataset hash unchanged (906c8de2a834). The scores above were measured on those same labels. The sealed test was opened once on 2026-12-13: see MEASURED-FACTS-SEALED.txt.

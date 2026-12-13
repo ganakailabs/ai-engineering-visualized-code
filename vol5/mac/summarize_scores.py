@@ -1,6 +1,6 @@
 """Print a scorecard from score_mlx.py JSONL, mapped back to tickets by split order.
 
-Provisional: v0 labels are unreviewed drafts. Not a sealed-set opener.
+Scores use the v0 labels (author-reviewed 13 December 2026, no change). Not a sealed-set opener.
 """
 import argparse
 import json
@@ -34,7 +34,7 @@ def main():
     s = score(group, preds)
     print(report(a.name, s))
     print("ids:", " ".join(f"{t['id']}={preds[t['id']]}" for t in group))
-    print("NOTE: provisional — training and scores use unreviewed v0 ticket labels.")
+    print("NOTE: training and scores use the v0 ticket labels (author-reviewed 13 December 2026, no change).")
 
 
 if __name__ == "__main__":

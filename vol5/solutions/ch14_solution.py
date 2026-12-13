@@ -35,7 +35,7 @@ st = dataset.review_status(load_tickets(), dataset.load_review_log())
 filled = {
     "- Task card (Ch 1)": "data/v0/task-card.md",
     "- Ship rule, written before training (Ch 4)": f"critical <= {RULE['critical_max']}, gain >= {RULE['min_gain']:.2f}",
-    "- Dataset (Ch 3)": f"{dataset.dataset_hash(tickets)}, review not done yet ({len(st['pending'])} of {len(tickets)} pending), "
+    "- Dataset (Ch 3)": f"{dataset.dataset_hash(tickets)}, author review {st['reviewed']} of {len(tickets)} complete ({len(st['pending'])} pending), "
                        "rights: written for this book by the author",
     "- Split (Ch 4)": f"train {n['train']} / dev {n['dev']} / regression {n['regression']} / sealed {n['sealed']} ; sealed hash {sealed_hash}",
     "- Control (Ch 2)": f"stub keyword control [SIM], python-stub; sealed acc {sc['acc']:.3f}, critical {len(sc['critical'])}",

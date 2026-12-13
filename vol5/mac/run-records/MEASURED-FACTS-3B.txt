@@ -50,3 +50,5 @@ Fuse / GGUF: NOT run for 3B. Free space after the run was 7.2 GiB (df -h); the 3
 a fused copy would have left under the 2 GiB floor. 05_fuse_try.sh is 1B only.
 
 Disk: 13 GiB free before (df -h at 05:33 IST), 7.6 GiB after the model download, 7.2 GiB at the end.
+
+Note, 2026-12-13 IST: the author review of all 48 tickets (Prateek Singh, 13 December 2026) changed no label; dataset hash unchanged (906c8de2a834). The scores above were measured on those same labels. The sealed test was opened once on 2026-12-13: see MEASURED-FACTS-SEALED.txt.

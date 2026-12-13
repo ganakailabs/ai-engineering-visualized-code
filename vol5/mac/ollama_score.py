@@ -3,7 +3,7 @@
 The prompt is the mlx tokenizer's chat template text (add_generation_prompt=True), sent
 to Ollama's /api/generate with raw=true, temperature 0, seed 42, num_predict 8. The
 leading <|begin_of_text|> is dropped because llama.cpp adds BOS itself. Labels are
-compared with run-records/fused-1b-*.jsonl (mlx-lm, fused 16-bit). Provisional labels."""
+compared with run-records/fused-1b-*.jsonl (mlx-lm, fused 16-bit). Scored on the v0 labels (author-reviewed 13 December 2026, no change)."""
 import argparse
 import json
 import os

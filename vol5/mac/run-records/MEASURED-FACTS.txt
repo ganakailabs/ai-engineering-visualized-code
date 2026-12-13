@@ -66,3 +66,5 @@ Disk
   base 2.310 GiB, fused+gguf 4.623 GiB, adapters 0.147 GiB, venv 0.519 GiB
 - Quantised 8-bit / 4-bit: not run (would go below the 5 GiB floor)
 - Sealed test: not opened
+
+Note, 2026-12-13 IST: the author review of all 48 tickets (Prateek Singh, 13 December 2026) changed no label; dataset hash unchanged (906c8de2a834). The scores above were measured on those same labels. The sealed test was opened once on 2026-12-13: see MEASURED-FACTS-SEALED.txt.

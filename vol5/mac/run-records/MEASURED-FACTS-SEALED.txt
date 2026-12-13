@@ -1,0 +1,31 @@
+Vol 5 Mac run - sealed test, measured facts (aggregate only)
+Date: 2026-12-13, times in Asia/Calcutta (IST)
+Machine: the same Apple Silicon Mac as MEASURED-FACTS.txt; scoring with vol5/mac/score_mlx.py,
+         greedy decoding, max_tokens=8, the tokenizer chat template (template_id 055caa330b).
+
+Author review (before this run)
+- 48 of 48 tickets reviewed by Prateek Singh (single reviewer; no agreement figure).
+- Pass 1: 40 open tickets dated 2026-12-12, 8 sealed tickets dated 2026-12-13.
+- Pass 2 (sheet without the v0 labels): all 48 dated 2026-12-13.
+- Second-pass label changes: 0. Dataset hash unchanged: 906c8de2a834.
+
+Sealed test
+- n=8, sealed hash c9d7a203e71e.
+- Open log: vol5/mac/run-records/mac-sealed-opens.jsonl on the Mac (not copied here):
+  open #1, clean, 2026-12-13 05:23 IST. Any further score on this set is contaminated.
+- Only the aggregate lines below were read. Per-ticket rows stay on the Mac.
+- The 8 sealed tickets are public in the companion repo (tickets.jsonl); the result is
+  a single-reviewer, single-open, n=8 result with wide intervals.
+
+Results (right/n, accuracy, Wilson 95%, unparsed, money->faq critical errors)
+- control 1B  (Llama-3.2-1B-Instruct-mlx):  2/8 acc 0.250 (0.07-0.59); unparsed 0; critical 0 of 5
+    delivery 2/2  refund 0/3  warranty 0/2  faq 0/1
+- candidate 1B (+ Llama-Northwind-Triage-lora-1b-v0): 8/8 acc 1.000 (0.68-1.00); unparsed 0; critical 0 of 5
+    delivery 2/2  refund 3/3  warranty 2/2  faq 1/1   gain over control +0.750
+- control 3B  (Llama-3.2-3B-Instruct-mlx):  7/8 acc 0.875 (0.53-0.98); unparsed 0; critical 0 of 5
+    delivery 2/2  refund 3/3  warranty 2/2  faq 0/1
+- candidate 3B (+ Llama-Northwind-Triage-lora-3b-v0): 8/8 acc 1.000 (0.68-1.00); unparsed 0; critical 0 of 5
+    delivery 2/2  refund 3/3  warranty 2/2  faq 1/1   gain over control +0.125
+
+Ship rule (written in Chapter 4): no critical errors and gain >= +0.05 over the matched control.
+Numerically met by both adapters on the sealed set. On 8 tickets one ticket is 0.125.

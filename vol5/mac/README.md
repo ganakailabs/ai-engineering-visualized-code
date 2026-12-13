@@ -4,8 +4,10 @@ Status, 21 November 2026 (late evening IST): scripts 00–05 were run on the aut
 Apple M4 Max (36 GiB, macOS 26.2, mlx 0.32.4 / mlx-lm 0.32.2). Official
 `meta-llama/Llama-3.2-1B-Instruct` was gated (401, no HF login). The run used
 `mlx-community/Llama-3.2-1B-Instruct-bf16` @ `863c846a9ac6fad4e49e1743d52984dff262e953`.
-Records are in `run-records/`. Scores are provisional until the v0 labels are reviewed.
-The sealed test was not opened.
+Records are in `run-records/`. These dev and regression scores were measured on the v0
+labels; the author review of 13 December 2026 changed no label. The sealed test was opened
+once, clean, on 13 December 2026 (aggregate numbers only, see
+`run-records/MEASURED-FACTS-SEALED.txt`); any further score on it is contaminated.
 
 Order:
 
@@ -68,7 +70,7 @@ df -h / | tee -a run-records/disk-3b.log
 If `03_train.sh` runs out of memory, follow the fallbacks it prints, one at a time, and keep
 every log (for example `SIZE=3b RUN=layers8 NUM_LAYERS=8 bash 03_train.sh`, then the same
 `SIZE` and `RUN` for `04_eval_adapter.sh`). `05_fuse_try.sh` is for the 1B run only. Do
-not open the sealed test. Training time and peak memory for 3B are in `train-3b-v0.log` and `train-3b-v0.meta`.
+not open the sealed test again (it was opened once, on 13 December 2026). Training time and peak memory for 3B are in `train-3b-v0.log` and `train-3b-v0.meta`.
 
 ## Quantisation and Ollama (run 5 December 2026 IST)
 

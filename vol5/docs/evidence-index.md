@@ -1,11 +1,13 @@
 # Vol 5 evidence index
 
-Dated 22 November 2026, Asia/Calcutta (IST); paths and status lines updated 5 December 2026 (3B, quantisation and Ollama runs added the same day). Every measured figure below is copied
+Dated 22 November 2026, Asia/Calcutta (IST); paths and status lines updated 5 December 2026 (3B, quantisation and Ollama runs added the same day); review and sealed-test rows updated 13 December 2026 IST. Every measured figure below is copied
 from `vol5/mac/run-records/` (Mac run of 21 November 2026 IST) or from the
 stdlib lab on Linux. Nothing here is inferred, rounded from another model, or
-filled from memory. Scores that depend on v0 labels are **provisional until
-author label review**. The sealed test was not opened and is not listed as a
-result.
+filled from memory. The dev and regression scores were measured on the v0 labels
+before the author review; the review changed no label (dataset hash unchanged,
+`906c8de2a834`), so those scores stand on the reviewed labels. The sealed test was
+opened once on 13 December 2026 IST; its aggregate numbers are in
+`vol5/mac/run-records/MEASURED-FACTS-SEALED.txt`.
 
 Canonical record: `vol5/mac/run-records/MEASURED-FACTS.txt`.
 
@@ -13,14 +15,14 @@ Canonical record: `vol5/mac/run-records/MEASURED-FACTS.txt`.
 
 | Item | Status |
 | --- | --- |
-| Author review, pass 1 and pass 2, of all 48 v0 tickets | Not done. `review-log.csv` has a header only. The 27 TRAIN-split tickets are not "reviewed tickets". |
-| Dataset hash after applying the review log | Not applicable until review exists. Current authored hash is recorded in the data card when you run `ch03.py`. |
-| Sealed test (n=8) | Not opened. No sealed scores exist. A second open would be contaminated. |
-| 8-bit / 4-bit quantised comparison | Run 5 December 2026 IST; see the quantisation section below and `vol5/mac/run-records/MEASURED-FACTS-QUANT.txt`. Provisional. |
+| Author review, pass 1 and pass 2, of all 48 v0 tickets | Done by Prateek Singh, single reviewer. Pass 1: 40 open tickets 2026-12-12, 8 sealed tickets 2026-12-13. Pass 2 (sheet without the v0 labels): all 48 on 2026-12-13. `review-log.csv` has 96 rows. Second-pass label changes: 0. No agreement figure exists. For the 8 sealed tickets both passes are dated the same day. |
+| Dataset hash after applying the review log | Unchanged: `906c8de2a834` (no label changed). The data card (`ch03.py`, `data/v0/DATA_CARD.md`) says author-reviewed. |
+| Sealed test (n=8) | Opened once, clean, 2026-12-13 05:23 IST (open #1 in `mac/run-records/mac-sealed-opens.jsonl` on the Mac, not in this repo). Aggregate results in `MEASURED-FACTS-SEALED.txt`. A second open would be contaminated. The sealed tickets are public in this repo. |
+| 8-bit / 4-bit quantised comparison | Run 5 December 2026 IST; see the quantisation section below and `vol5/mac/run-records/MEASURED-FACTS-QUANT.txt`. Measured on the v0 labels, reviewed unchanged. |
 | Second seed (7) | Not run (same disk floor). |
 | Ollama import | Tried 5 December 2026 IST (Ollama 0.40.19): `ollama create` from the GGUF worked, but the model failed to load (invalid gguf type for tokenizer.ggml.token_type). No Ollama labels; the safetensors import stopped at the disk floor. |
 | Official `mlx_lm.convert` of `meta-llama/Llama-3.2-1B-Instruct` | Failed: GatedRepoError 401 (no Hugging Face token). Wall 2.63 s real. |
-| Llama 3.2 3B comparison | Run on the Mac on 5 December 2026 IST; see the 3B section below and `vol5/mac/run-records/MEASURED-FACTS-3B.txt`. Provisional. The 3B fused model and GGUF were not made (disk floor). |
+| Llama 3.2 3B comparison | Run on the Mac on 5 December 2026 IST; see the 3B section below and `vol5/mac/run-records/MEASURED-FACTS-3B.txt`. Measured on the v0 labels, reviewed unchanged. The 3B fused model and GGUF were not made (disk floor). |
 | Hugging Face login / authorised official download | Not done on the 21 November run. |
 
 ## Machine and stack (21 November 2026 IST)
@@ -57,7 +59,7 @@ claim.
 
 ## Scoring (greedy, max_tokens=8, template_id `055caa330b`)
 
-All rows below are provisional until label review.
+These rows were measured on the v0 labels on 21 November 2026 IST; the author review of 13 December 2026 IST changed no label, so the scores are unchanged.
 
 | Split | Control | Candidate (adapter) | Fused 16-bit vs adapter |
 | --- | --- | --- | --- |
@@ -65,7 +67,7 @@ All rows below are provisional until label review.
 | Regression n=4 | 0/4, acc 0.000, Wilson 95% 0.00–0.49, critical 0/2, wall 0.3 s. All predicted delivery. | 2/4, acc 0.500, Wilson 95% 0.15–0.85, critical 0/2, wall 0.4 s. T001=refund, T037=refund, T044=refund (gold faq), T048=warranty (gold faq). | 0 label or raw differences. |
 | Combined dev+regression n=13 | 3/13, critical 0 | 11/13, critical 0 | same as candidate |
 
-Sealed n=8: not opened. Do not treat the n=13 combined set as the ship-rule set.
+Sealed n=8: opened once on 13 December 2026 IST, see `MEASURED-FACTS-SEALED.txt` (1B control 2/8, 1B candidate 8/8, 3B control 7/8, 3B candidate 8/8). Do not treat the n=13 combined set as the ship-rule set.
 
 ### Paired win/loss table (computed 22 November 2026 from the jsonl + id lists)
 
@@ -91,7 +93,7 @@ recorded zeros; too wide to use as a safety gate): 0/4 → 53%; 0/2 → 78%;
 
 Canonical record: `vol5/mac/run-records/MEASURED-FACTS-3B.txt`. The 1B records above
 were not changed. Same recipe, same ticket splits, same template (`055caa330b`).
-Provisional until author label review; sealed test not opened.
+Measured on the v0 labels (reviewed unchanged on 13 December 2026 IST). Sealed result: 3B control 7/8, 3B candidate 8/8, one open.
 
 Base: fallback `mlx-community/Llama-3.2-3B-Instruct-bf16`, revision
 `6d88ba43024fef71b10e52e101c7cd4598322601` (official `meta-llama` convert failed,
@@ -116,7 +118,7 @@ adapter right 1 (T044); only 1B adapter right 1 (T015). 3B was not better here.
 
 Canonical record: `vol5/mac/run-records/MEASURED-FACTS-QUANT.txt`. From the fused 16-bit
 1B model; `mlx_lm.convert -q --q-bits 8|4 --q-group-size 64 --q-mode affine` (mlx-lm 0.32.2
-reported 8.500 and 4.501 bits per weight). Provisional; sealed test not opened.
+reported 8.500 and 4.501 bits per weight). Measured on the v0 labels (reviewed unchanged on 13 December 2026 IST). The quantised copies were not scored on the sealed set.
 
 | Width | model.safetensors bytes | Dev n=9 | Regression n=4 | Critical | Labels changed vs 16-bit (n=13) |
 | --- | ---: | --- | --- | ---: | ---: |

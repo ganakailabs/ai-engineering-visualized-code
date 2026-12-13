@@ -1,8 +1,8 @@
 # AI Engineering Visualized, Vol 5: companion code (`vol5/`)
 
 Companion code for **AI Engineering Visualized, Volume 5: Fine-Tuning & Small Models**
-(review draft of the book, November 2026). Not tagged yet; the book's printed outputs come
-from this folder as of 24 November 2026 (IST).
+(review draft of the book). Not tagged yet; the book's printed outputs come
+from this folder as of 13 December 2026 (IST).
 
 Two halves:
 
@@ -14,8 +14,9 @@ Two halves:
   with `all passed`; `python3 run_solutions.py` runs only the solutions. **Tested on Linux**
   (Python 3.13.5, 24 Nov 2026).
 * **Apple Silicon Mac only (`mac/`):** mlx-lm convert, control scoring, LoRA training,
-  adapter scoring, fuse. One first run on an Apple M4 Max is recorded in `mac/run-records/`; its scores are
-  provisional until the labels are reviewed. See `mac/README.md`.
+  adapter scoring, fuse. The runs on an Apple M4 Max are recorded in `mac/run-records/`; their dev and
+  regression scores were measured on the v0 labels, which the author review later left unchanged. The
+  sealed test was opened once on 13 December 2026 (aggregate numbers only). See `mac/README.md`.
 
 Evidence labels used in the book: **[LIVE]** a real model run, **[SIM]** a deterministic
 simulation, **[REC]** a pre-recorded artifact, **[PSEUDO]** illustrative only. Every
@@ -25,9 +26,10 @@ script here except `mac/` is [SIM] or tooling: the "control" is a keyword stub, 
 ## Data
 
 `data/v0/tickets.jsonl`: 48 fictional Northwind tickets written for the book, four
-routes (delivery, refund, warranty, faq). **Draft labels: not yet reviewed by the
-author.** `review-log.csv` is empty on purpose; `data/examples/review-log.example.csv`
-shows the format only.
+routes (delivery, refund, warranty, faq). **Author-reviewed:** Prateek Singh reviewed
+all 48 labels twice (pass 1 on 12 and 13 December 2026, pass 2 on 13 December 2026) and
+changed none; single reviewer, no agreement figure. `review-log.csv` holds the record
+(96 rows); `data/examples/review-log.example.csv` shows the format only.
 
 | File | Chapter |
 |---|---|

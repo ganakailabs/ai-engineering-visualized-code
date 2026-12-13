@@ -26,9 +26,24 @@ class Vol5(unittest.TestCase):
         self.assertEqual(dataset.validate(self.t), [])
         self.assertEqual(dataset.dataset_hash(self.t), dataset.dataset_hash(list(reversed(self.t))))
 
-    def test_no_review_invented(self):
-        st = dataset.review_status(self.t, dataset.load_review_log())
-        self.assertEqual(st["reviewed"], 0)          # until Prateek reviews
+    def test_author_review_recorded_and_no_agreement_figure(self):
+        # Prateek Singh reviewed all 48 tickets twice (pass 1 on 12 and 13 December 2026,
+        # blind pass 2 on 13 December 2026) and changed no label.
+        log = dataset.load_review_log()
+        st = dataset.review_status(self.t, log)
+        self.assertEqual(st["reviewed"], 48)
+        self.assertEqual(st["pending"], [])
+        self.assertEqual(st["changed"], [])            # zero second-pass changes
+        card = dataset.data_card(self.t, log)
+        self.assertIn("author-reviewed", card)
+        self.assertNotIn("DRAFT", card)
+        self.assertIn("Second-pass changes:** 0", card)
+        self.assertIn("No second reviewer; no agreement figure is reported", card)
+        for word in ("kappa", "cohen", "krippendorff"):
+            self.assertNotIn(word, card.lower())
+        # Without a log nothing is reviewed: the card is a draft again, and no figure appears.
+        empty = dataset.review_status(self.t, [])
+        self.assertEqual((empty["reviewed"], len(empty["pending"])), (0, 48))
         self.assertIn("DRAFT", dataset.data_card(self.t, []))
         self.assertNotIn("kappa", dataset.data_card(self.t, []).lower())
 
@@ -237,7 +252,8 @@ class AuditFixes(unittest.TestCase):
 class Ch14PrintedVerdicts(unittest.TestCase):
     """Chapter 14's printed lines must be what the code prints (found while checking
     Vol 6's printed-output parity, 22 Nov 2026): the toy comparison is judged on the
-    rule, the Llama adapter is 'not yet' until the sealed test has been opened."""
+    rule; the Llama 1B adapter passes the quality gate on its one clean sealed open but stays
+    'not yet' while the release record has blank lines."""
 
     def test_toy_line_applies_the_rule_and_llama_line_is_not_yet(self):
         import io, contextlib, ch14
@@ -250,12 +266,13 @@ class Ch14PrintedVerdicts(unittest.TestCase):
             "  quality gate: don't ship -- gain +0.000 < required +0.050",
             "  release evidence: incomplete -- packaging, cost, licence missing",
             "Llama 3.2 1B adapter: not yet",
-            "  quality gate: not measured -- sealed test not opened",
-            "  release evidence: incomplete -- sealed result, label review missing"])
+            "  quality gate: passes -- gain +0.750, no critical errors",
+            "  release evidence: incomplete -- cost inputs, Vol 3 fixtures missing"])
         rec = open(os.path.join(HERE, "runs", "decision-record.example.md"), encoding="utf-8").read()
         self.assertIn("Verdict: don't ship", rec)
         self.assertIn("Release evidence: incomplete", rec)
-        self.assertNotIn("no Mac run recorded", rec)  # a Mac run is recorded; the sealed test is not opened
+        self.assertNotIn("no Mac run recorded", rec)  # a Mac run is recorded
+        self.assertIn("sealed test, opened once", rec)
 
     def test_two_line_keeps_quality_and_evidence_apart(self):
         good = {"n": 8, "acc": 1.0, "critical": []}
@@ -307,7 +324,7 @@ class Ch14PrintedVerdicts(unittest.TestCase):
         out = buf.getvalue()
         self.assertIn("  T029 pass 2: warranty -> refund", out)
         self.assertIn("  T044 pass 2: refund -> faq", out)
-        self.assertIn("author review: 0 reviewed, 48 pending", out)  # the example is not the real log
+        self.assertIn("author review: 48 reviewed, 0 pending", out)  # the real log, not the example
 
 
 if __name__ == "__main__":

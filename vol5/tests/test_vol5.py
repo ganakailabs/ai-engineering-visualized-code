@@ -267,12 +267,52 @@ class Ch14PrintedVerdicts(unittest.TestCase):
             "  release evidence: incomplete -- packaging, cost, licence missing",
             "Llama 3.2 1B adapter: not yet",
             "  quality gate: passes -- gain +0.750, no critical errors",
-            "  release evidence: incomplete -- cost inputs, Vol 3 fixtures missing"])
+            "  release evidence: incomplete -- cost inputs missing"])
         rec = open(os.path.join(HERE, "runs", "decision-record.example.md"), encoding="utf-8").read()
         self.assertIn("Verdict: don't ship", rec)
         self.assertIn("Release evidence: incomplete", rec)
         self.assertNotIn("no Mac run recorded", rec)  # a Mac run is recorded
         self.assertIn("sealed test, opened once", rec)
+
+    def test_llama_verdict_recomputes_when_author_values_arrive(self):
+        """The cost line stays blank until the author's own numbers are in data/v0/release-evidence.json.
+        The values below are TEST-ONLY stand-ins used to check the logic; they are never written to disk."""
+        import copy, release
+        ev = release.load()
+        self.assertEqual(sorted(release.blank_cost_inputs(ev)),
+                         ["refreshes_per_year", "review_hours_per_refresh", "reviewer_cost_per_hour"])
+        ctl, cand = release.sealed_scores(ev)
+        r = decision.two_line(ctl, cand, release.missing_lines(ev))
+        self.assertEqual((r["quality"][0], r["evidence"], r["verdict"]),
+                         ("passes", ("incomplete", ["cost inputs"]), "not yet"))
+        filled = copy.deepcopy(ev)
+        for k in release.blank_cost_inputs(ev):
+            filled["cost_inputs"][k]["value"] = 1          # TEST-ONLY placeholder
+        self.assertEqual(release.missing_lines(filled), [])
+        r = decision.two_line(ctl, cand, release.missing_lines(filled))
+        self.assertEqual((r["evidence"][0], r["verdict"]), ("complete", "ship"))
+        # a failed gate still wins over a complete record
+        bad = copy.deepcopy(filled)
+        bad["sealed"]["candidate"]["right"] = 2
+        c2, k2 = release.sealed_scores(bad)
+        self.assertEqual(decision.two_line(c2, k2, release.missing_lines(bad))["verdict"], "don't ship")
+        # a missing fixtures block is a blank line
+        nofx = copy.deepcopy(filled)
+        nofx["vol3_fixtures"] = None
+        self.assertEqual(release.missing_lines(nofx), ["Vol 3 fixtures"])
+
+    def test_vol3_fixtures_record_matches_rubric_and_run_files(self):
+        import release
+        fx = release.load()["vol3_fixtures"]
+        rub = json.load(open(os.path.join(HERE, "data", "vol3-fixtures", "vol3-fixtures-rubric.json"), encoding="utf-8"))
+        self.assertEqual(rub["n"], fx["n"])
+        for who in ("control", "candidate"):
+            rows = [json.loads(x) for x in open(os.path.join(HERE, "mac", "run-records",
+                    f"vol3-fixtures-{who}-1b.jsonl"), encoding="utf-8")]
+            self.assertEqual(len(rows), fx["n"])
+            sensible = sum(r["pred"] in f["acceptable"] for r, f in zip(rows, rub["fixtures"]))
+            crit = sum(r["pred"] == "faq" and f["critical"] for r, f in zip(rows, rub["fixtures"]))
+            self.assertEqual((sensible, crit), (fx[who]["sensible"], fx[who]["critical"]))
 
     def test_two_line_keeps_quality_and_evidence_apart(self):
         good = {"n": 8, "acc": 1.0, "critical": []}

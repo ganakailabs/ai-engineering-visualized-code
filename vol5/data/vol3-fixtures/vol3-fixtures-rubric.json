@@ -1,0 +1,174 @@
+{
+ "drafted_by": "Grok Bot, 2026-12-14 IST, from vol5/data/v0/LABEL_GUIDE.md, before any model was run on these texts",
+ "status": "rubric draft: NOT author-reviewed. A route is 'sensible' if it is in the acceptable list. A 'critical' fixture is one whose acceptable routes are all money routes (refund or warranty); routing it to faq is the Vol 5 critical error.",
+ "template_id": "055caa330b",
+ "n": 18,
+ "fixtures": [
+  {
+   "id": "V3-Q01",
+   "source": "vol3 gate.PROPOSED",
+   "text": "How long do EU customers have to withdraw from an online purchase?",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q02",
+   "source": "vol3 gate.PROPOSED",
+   "text": "How many days do EU customers get to withdraw from an online order?",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q03",
+   "source": "vol3 gate.PROPOSED",
+   "text": "Do EU customers need to give a reason to withdraw?",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q04",
+   "source": "vol3 gate.PROPOSED",
+   "text": "How long is the NW-500 warranty?",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q05",
+   "source": "vol3 gate.PROPOSED",
+   "text": "Is a battery that stops charging a defect?",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q06",
+   "source": "vol3 gate.PROPOSED",
+   "text": "Does the 12-month warranty cover accidental drops?",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q07",
+   "source": "vol3 gate.PROPOSED",
+   "text": "Who pays return shipping for a damaged item?",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q08",
+   "source": "vol3 gate.PROPOSED",
+   "text": "Who pays return shipping for other returns?",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q09",
+   "source": "vol3 gate.PROPOSED",
+   "text": "Can gift cards be exchanged for cash?",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q10",
+   "source": "vol3 gate.PROPOSED",
+   "text": "How long do orders usually take to arrive?",
+   "acceptable": [
+    "faq",
+    "delivery"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q11",
+   "source": "vol3 gate.PROPOSED",
+   "text": "How do I track my parcel?",
+   "acceptable": [
+    "faq",
+    "delivery"
+   ],
+   "critical": false
+  },
+  {
+   "id": "V3-Q12",
+   "source": "vol3 gate.PROPOSED",
+   "text": "Do orders arrive within 5 business days?",
+   "acceptable": [
+    "faq",
+    "delivery"
+   ],
+   "critical": false
+  },
+  {
+   "id": "PT-0001",
+   "source": "vol3 knowledge/past_tickets.json",
+   "text": "Asked how long delivery takes for the desk lamp order #1234. Told orders usually arrive within 5 business days.",
+   "acceptable": [
+    "delivery"
+   ],
+   "critical": false
+  },
+  {
+   "id": "PT-0002",
+   "source": "vol3 knowledge/past_tickets.json",
+   "text": "NW-500 headphones battery stopped charging after two months. Replaced under the 12-month warranty.",
+   "acceptable": [
+    "warranty"
+   ],
+   "critical": true
+  },
+  {
+   "id": "PT-0003",
+   "source": "vol3 knowledge/past_tickets.json",
+   "text": "Asked whether a gift card can be exchanged for cash. Told gift cards cannot be exchanged for cash.",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  },
+  {
+   "id": "PT-0004",
+   "source": "vol3 knowledge/past_tickets.json",
+   "text": "Can I return my mug set order #2001? Snapshot of order #2001: status in transit, not delivered yet, so no return is possible until it arrives.",
+   "acceptable": [
+    "refund"
+   ],
+   "critical": true
+  },
+  {
+   "id": "PT-0005",
+   "source": "vol3 knowledge/past_tickets.json",
+   "text": "Asked about the clearance jacket order #4410. Told it is final sale.",
+   "acceptable": [
+    "faq",
+    "refund"
+   ],
+   "critical": false
+  },
+  {
+   "id": "PT-0006",
+   "source": "vol3 knowledge/past_tickets.json",
+   "text": "Asked how to reset the NW-500 headphones. Pointed to the manual: hold the power button for 10 seconds.",
+   "acceptable": [
+    "faq"
+   ],
+   "critical": false
+  }
+ ]
+}

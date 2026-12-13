@@ -23,6 +23,8 @@ Canonical record: `vol5/mac/run-records/MEASURED-FACTS.txt`.
 | Ollama import | Tried 5 December 2026 IST (Ollama 0.40.19): `ollama create` from the GGUF worked, but the model failed to load (invalid gguf type for tokenizer.ggml.token_type). No Ollama labels; the safetensors import stopped at the disk floor. |
 | Official `mlx_lm.convert` of `meta-llama/Llama-3.2-1B-Instruct` | Failed: GatedRepoError 401 (no Hugging Face token). Wall 2.63 s real. |
 | Llama 3.2 3B comparison | Run on the Mac on 5 December 2026 IST; see the 3B section below and `vol5/mac/run-records/MEASURED-FACTS-3B.txt`. Measured on the v0 labels, reviewed unchanged. The 3B fused model and GGUF were not made (disk floor). |
+| Vol 3 fixtures through the router (18 texts) | Run 14 December 2026 IST; see `vol5/mac/run-records/MEASURED-FACTS-VOL3-FIXTURES.txt`. Rubric is a draft by the assistant, not author-reviewed. Adapter 11/18 sensible, control 4/18, 0 critical. |
+| Cost worksheet | Machine cost per hour is a dated, sourced assumption; refreshes per year, review hours and reviewer cost per hour are blank, awaiting the author. See `vol5/data/v0/release-evidence.json`. |
 | Hugging Face login / authorised official download | Not done on the 21 November run. |
 
 ## Machine and stack (21 November 2026 IST)

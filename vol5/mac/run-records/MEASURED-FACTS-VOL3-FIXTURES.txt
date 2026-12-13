@@ -1,0 +1,28 @@
+Vol 5 Mac run - Vol 3 fixtures through the Vol 5 router (measured facts)
+Date: 2026-12-14, times in Asia/Calcutta (IST). Same Mac, venv and scoring script as the other records
+(vol5/mac/score_mlx.py, greedy, max_tokens=8, template_id 055caa330b).
+
+What was run
+- 18 texts from Volume 3, no sealed ticket involved: the 12 questions in vol3/gate.py PROPOSED
+  (V3-Q01..V3-Q12) and the 6 closed tickets in vol3/knowledge/past_tickets.json (PT-0001..PT-0006).
+- Fixtures and rubric: vol5/data/vol3-fixtures/. The rubric (sha256_12 92658ded9572) was written on
+  2026-12-14 BEFORE any model saw the texts, by Grok Bot, from vol5/data/v0/LABEL_GUIDE.md.
+  It is a DRAFT: not author-reviewed. A route is "sensible" if it is in the fixture's acceptable list.
+  Critical = a fixture whose acceptable routes are all money routes (refund or warranty: PT-0002,
+  PT-0004) routed to faq.
+- Models: control = Llama-3.2-1B-Instruct-mlx (untuned); candidate = same base +
+  adapters/Llama-Northwind-Triage-lora-1b-v0. The sealed set was NOT touched; mac-sealed-opens.jsonl still has 1 row.
+- Raw rows: vol3-fixtures-control-1b.jsonl, vol3-fixtures-candidate-1b.jsonl.
+
+Results (sensible routes / n=18; Wilson 95%)
+- control 1B:   4/18 (0.09-0.45); 17 of 18 replies were "delivery", 1 unparsed ("**Warranty**"); critical 0 of 2
+- candidate 1B: 11/18 (0.39-0.80); unparsed 0; critical 0 of 2
+- By source, candidate: 7/12 questions, 4/6 past tickets. Control: 3/12 and 1/6.
+- Paired (descriptive): both sensible 4, neither 7, only candidate 7, only control 0.
+- Candidate routes: faq 7, warranty 4, refund 3, delivery 4. The 5 general policy questions it sent to a money route
+  (3 to warranty, 2 to refund) are not Vol 5 "critical" errors (those are money requests sent to faq), but they are
+  not sensible under the rubric.
+- Expected-abstain fixtures: not applicable. The router always emits a route and never abstains.
+
+Limits: n=18, rubric drafted by the assistant and not yet reviewed by the author, fixtures are texts from another
+volume written as RAG questions and closed-ticket notes, not live customer messages.

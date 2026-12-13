@@ -1,0 +1,1 @@
+model=models/Llama-3.2-1B-Instruct-mlx adapter=adapters/Llama-Northwind-Triage-lora-1b-v0 n=18 right=10 wall_s=2.2 (greedy, max_tokens=8)

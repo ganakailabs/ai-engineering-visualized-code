@@ -6,4 +6,4 @@
 - Quality gate: don't ship (gain +0.000 < required +0.050)
 - Release evidence: incomplete (packaging, cost, licence missing)
 - Verdict: don't ship
-- Real verdict for the Llama 3.2 1B adapter: not yet (quality gate passes on the sealed test, opened once; release evidence incomplete: refreshes per year)
+- Real verdict for the Llama 3.2 1B adapter: ship (quality gate passes on the sealed test, opened once; release evidence complete)

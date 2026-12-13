@@ -253,9 +253,9 @@ class Ch14PrintedVerdicts(unittest.TestCase):
     """Chapter 14's printed lines must be what the code prints (found while checking
     Vol 6's printed-output parity, 22 Nov 2026): the toy comparison is judged on the
     rule; the Llama 1B adapter passes the quality gate on its one clean sealed open but stays
-    'not yet' while the release record has blank lines."""
+    'ship' since 14 Dec 2026, when the author's last cost input arrived."""
 
-    def test_toy_line_applies_the_rule_and_llama_line_is_not_yet(self):
+    def test_toy_line_applies_the_rule_and_llama_line_is_ship(self):
         import io, contextlib, ch14
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -265,27 +265,31 @@ class Ch14PrintedVerdicts(unittest.TestCase):
             "toy vs stub on sealed (n=8): don't ship",
             "  quality gate: don't ship -- gain +0.000 < required +0.050",
             "  release evidence: incomplete -- packaging, cost, licence missing",
-            "Llama 3.2 1B adapter: not yet",
+            "Llama 3.2 1B adapter: ship",
             "  quality gate: passes -- gain +0.750, no critical errors",
-            "  release evidence: incomplete -- refreshes per year missing"])
+            "  release evidence: complete"])
         rec = open(os.path.join(HERE, "runs", "decision-record.example.md"), encoding="utf-8").read()
         self.assertIn("Verdict: don't ship", rec)
         self.assertIn("Release evidence: incomplete", rec)
         self.assertNotIn("no Mac run recorded", rec)  # a Mac run is recorded
         self.assertIn("sealed test, opened once", rec)
 
-    def test_llama_verdict_recomputes_when_author_values_arrive(self):
-        """The cost line stays blank until the author's own numbers are in data/v0/release-evidence.json.
-        The values below are TEST-ONLY stand-ins used to check the logic; they are never written to disk."""
+    def test_llama_verdict_recomputes_from_author_values(self):
+        """The verdict is recomputed from the author's numbers in data/v0/release-evidence.json.
+        The blanked values below are TEST-ONLY: they are never written to disk."""
         import copy, release
         ev = release.load()
-        self.assertEqual(release.blank_cost_inputs(ev), ["refreshes_per_year"])
+        self.assertEqual(release.blank_cost_inputs(ev), [])
         ctl, cand = release.sealed_scores(ev)
         r = decision.two_line(ctl, cand, release.missing_lines(ev))
-        self.assertEqual((r["quality"][0], r["evidence"], r["verdict"]),
-                         ("passes", ("incomplete", ["refreshes per year"]), "not yet"))
+        self.assertEqual((r["quality"][0], r["evidence"][0], r["verdict"]),
+                         ("passes", "complete", "ship"))
+        # one blank cost input would make it not yet again
+        blank = copy.deepcopy(ev)
+        blank["cost_inputs"]["refreshes_per_year"]["value"] = None
+        self.assertEqual(decision.two_line(ctl, cand, release.missing_lines(blank))["verdict"], "not yet")
         filled = copy.deepcopy(ev)
-        for k in release.blank_cost_inputs(ev):
+        for k in ev["cost_inputs"]:
             filled["cost_inputs"][k]["value"] = 1          # TEST-ONLY placeholder
         self.assertEqual(release.missing_lines(filled), [])
         r = decision.two_line(ctl, cand, release.missing_lines(filled))

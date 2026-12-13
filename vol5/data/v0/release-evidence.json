@@ -44,9 +44,10 @@
       "source": "one LoRA run (seed 42) produced the candidate (Chapter 13)"
     },
     "refreshes_per_year": {
-      "value": null,
-      "status": "AWAITING-AUTHOR",
-      "source": "Prateek's own number: how many times a year Northwind would retrain"
+      "value": 4,
+      "status": "assumption",
+      "date": "2026-12-14",
+      "source": "Author's estimate: quarterly, 4 refreshes a year (Prateek Singh, 14 Dec 2026 IST)"
     },
     "review_hours_per_refresh": {
       "value": 0.5,

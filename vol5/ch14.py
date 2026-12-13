@@ -21,8 +21,8 @@ def main():
     # complete. The toy has scores but no packaging, cost or licence evidence.
     toy = two_line(sc, sk, ["packaging", "cost", "licence"])
     # The Llama 3.2 1B adapter: author review complete (48 of 48, no label changed), sealed test
-    # opened once, clean, on 2026-12-13. Numbers and the blank cost inputs live in
-    # data/v0/release-evidence.json; the lines still blank come from release.missing_lines().
+    # opened once, clean, on 2026-12-13. Numbers and the cost inputs live in
+    # data/v0/release-evidence.json; any lines still blank come from release.missing_lines().
     ev = release.load()
     llama_control, llama_cand = release.sealed_scores(ev)
     llama_missing = release.missing_lines(ev)
